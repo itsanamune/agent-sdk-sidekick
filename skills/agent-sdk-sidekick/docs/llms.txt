@@ -1,0 +1,67 @@
+# Claude Code & Agent SDK
+> Knowledge base for code.claude.com
+
+Total pages: 60
+Generated: 2026-04-18
+
+## Docs
+- [Agent SDK overview - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/overview.md): https://code.claude.com/docs/en/agent-sdk/overview
+- [Agent SDK reference - Python - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/python.md): https://code.claude.com/docs/en/agent-sdk/python
+- [Agent SDK reference - TypeScript - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/typescript.md): https://code.claude.com/docs/en/agent-sdk/typescript
+- [Agent Skills in the SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/skills.md): https://code.claude.com/docs/en/agent-sdk/skills
+- [Authentication - Claude Code Docs](pages/code.claude.com/docs/en/authentication.md): https://code.claude.com/docs/en/authentication
+- [Best Practices for Claude Code - Claude Code Docs](pages/code.claude.com/docs/en/best-practices.md): https://code.claude.com/docs/en/best-practices
+- [CLI reference - Claude Code Docs](pages/code.claude.com/docs/en/cli-reference.md): https://code.claude.com/docs/en/cli-reference
+- [Changelog - Claude Code Docs](pages/code.claude.com/docs/en/changelog.md): https://code.claude.com/docs/en/changelog
+- [Channels reference - Claude Code Docs](pages/code.claude.com/docs/en/channels-reference.md): https://code.claude.com/docs/en/channels-reference
+- [Checkpointing - Claude Code Docs](pages/code.claude.com/docs/en/checkpointing.md): https://code.claude.com/docs/en/checkpointing
+- [Claude Code GitHub Actions - Claude Code Docs](pages/code.claude.com/docs/en/github-actions.md): https://code.claude.com/docs/en/github-actions
+- [Claude Code on Amazon Bedrock - Claude Code Docs](pages/code.claude.com/docs/en/amazon-bedrock.md): https://code.claude.com/docs/en/amazon-bedrock
+- [Code Review - Claude Code Docs](pages/code.claude.com/docs/en/code-review.md): https://code.claude.com/docs/en/code-review
+- [Commands - Claude Code Docs](pages/code.claude.com/docs/en/commands.md): https://code.claude.com/docs/en/commands
+- [Common workflows - Claude Code Docs](pages/code.claude.com/docs/en/common-workflows.md): https://code.claude.com/docs/en/common-workflows
+- [Configure permissions - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/permissions.md): https://code.claude.com/docs/en/agent-sdk/permissions
+- [Connect to external tools with MCP - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/mcp.md): https://code.claude.com/docs/en/agent-sdk/mcp
+- [Data usage - Claude Code Docs](pages/code.claude.com/docs/en/data-usage.md): https://code.claude.com/docs/en/data-usage
+- [Development containers - Claude Code Docs](pages/code.claude.com/docs/en/devcontainer.md): https://code.claude.com/docs/en/devcontainer
+- [Discover and install prebuilt plugins through marketplaces - Claude Code Docs](pages/code.claude.com/docs/en/discover-plugins.md): https://code.claude.com/docs/en/discover-plugins
+- [Environment variables - Claude Code Docs](pages/code.claude.com/docs/en/env-vars.md): https://code.claude.com/docs/en/env-vars
+- [Error reference - Claude Code Docs](pages/code.claude.com/docs/en/errors.md): https://code.claude.com/docs/en/errors
+- [Explore the .claude directory - Claude Code Docs](pages/code.claude.com/docs/en/claude-directory.md): https://code.claude.com/docs/en/claude-directory
+- [Explore the context window - Claude Code Docs](pages/code.claude.com/docs/en/context-window.md): https://code.claude.com/docs/en/context-window
+- [Extend Claude Code - Claude Code Docs](pages/code.claude.com/docs/en/features-overview.md): https://code.claude.com/docs/en/features-overview
+- [Fullscreen rendering - Claude Code Docs](pages/code.claude.com/docs/en/fullscreen.md): https://code.claude.com/docs/en/fullscreen
+- [Get started with the desktop app - Claude Code Docs](pages/code.claude.com/docs/en/desktop-quickstart.md): https://code.claude.com/docs/en/desktop-quickstart
+- [Get structured output from agents - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/structured-outputs.md): https://code.claude.com/docs/en/agent-sdk/structured-outputs
+- [Give Claude custom tools - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/custom-tools.md): https://code.claude.com/docs/en/agent-sdk/custom-tools
+- [Handle approvals and user input - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/user-input.md): https://code.claude.com/docs/en/agent-sdk/user-input
+- [Hosting the Agent SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/hosting.md): https://code.claude.com/docs/en/agent-sdk/hosting
+- [How the agent loop works - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/agent-loop.md): https://code.claude.com/docs/en/agent-sdk/agent-loop
+- [Intercept and control agent behavior with hooks - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/hooks.md): https://code.claude.com/docs/en/agent-sdk/hooks
+- [Let Claude use your computer from the CLI - Claude Code Docs](pages/code.claude.com/docs/en/computer-use.md): https://code.claude.com/docs/en/computer-use
+- [Manage costs effectively - Claude Code Docs](pages/code.claude.com/docs/en/costs.md): https://code.claude.com/docs/en/costs
+- [Migrate to Claude Agent SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/migration-guide.md): https://code.claude.com/docs/en/agent-sdk/migration-guide
+- [Modifying system prompts - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md): https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts
+- [Observability with OpenTelemetry - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/observability.md): https://code.claude.com/docs/en/agent-sdk/observability
+- [Orchestrate teams of Claude Code sessions - Claude Code Docs](pages/code.claude.com/docs/en/agent-teams.md): https://code.claude.com/docs/en/agent-teams
+- [Plugins in the SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/plugins.md): https://code.claude.com/docs/en/agent-sdk/plugins
+- [Push events into a running session with channels - Claude Code Docs](pages/code.claude.com/docs/en/channels.md): https://code.claude.com/docs/en/channels
+- [Quickstart - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/quickstart.md): https://code.claude.com/docs/en/agent-sdk/quickstart
+- [Rewind file changes with checkpointing - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/file-checkpointing.md): https://code.claude.com/docs/en/agent-sdk/file-checkpointing
+- [Scale to many tools with tool search - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/tool-search.md): https://code.claude.com/docs/en/agent-sdk/tool-search
+- [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](pages/code.claude.com/docs/en/desktop-scheduled-tasks.md): https://code.claude.com/docs/en/desktop-scheduled-tasks
+- [Securely deploying AI agents - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/secure-deployment.md): https://code.claude.com/docs/en/agent-sdk/secure-deployment
+- [Slash Commands in the SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/slash-commands.md): https://code.claude.com/docs/en/agent-sdk/slash-commands
+- [Speed up responses with fast mode - Claude Code Docs](pages/code.claude.com/docs/en/fast-mode.md): https://code.claude.com/docs/en/fast-mode
+- [Stream responses in real-time - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/streaming-output.md): https://code.claude.com/docs/en/agent-sdk/streaming-output
+- [Streaming Input - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md): https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode
+- [Subagents in the SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/subagents.md): https://code.claude.com/docs/en/agent-sdk/subagents
+- [Todo Lists - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/todo-tracking.md): https://code.claude.com/docs/en/agent-sdk/todo-tracking
+- [Track cost and usage - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/cost-tracking.md): https://code.claude.com/docs/en/agent-sdk/cost-tracking
+- [Track team usage with analytics - Claude Code Docs](pages/code.claude.com/docs/en/analytics.md): https://code.claude.com/docs/en/analytics
+- [TypeScript SDK V2 interface (preview) - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/typescript-v2-preview.md): https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview
+- [Use Claude Code Desktop - Claude Code Docs](pages/code.claude.com/docs/en/desktop.md): https://code.claude.com/docs/en/desktop
+- [Use Claude Code features in the SDK - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/claude-code-features.md): https://code.claude.com/docs/en/agent-sdk/claude-code-features
+- [Use Claude Code on the web - Claude Code Docs](pages/code.claude.com/docs/en/claude-code-on-the-web.md): https://code.claude.com/docs/en/claude-code-on-the-web
+- [Use Claude Code with Chrome (beta) - Claude Code Docs](pages/code.claude.com/docs/en/chrome.md): https://code.claude.com/docs/en/chrome
+- [Work with sessions - Claude Code Docs](pages/code.claude.com/docs/en/agent-sdk/sessions.md): https://code.claude.com/docs/en/agent-sdk/sessions

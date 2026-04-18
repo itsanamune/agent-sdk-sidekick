@@ -1,0 +1,329 @@
+---
+title: Authentication - Claude Code Docs
+canonical_url: https://code.claude.com/docs/en/authentication
+description: Log in to Claude Code and configure authentication for individuals, teams,
+  and organizations.
+crawled_at: '2026-04-18T15:30:31.823243+00:00'
+links_to:
+- ./agent-sdk/overview.md
+- ./amazon-bedrock.md
+- ./claude-code-on-the-web.md
+- ./cli-reference.md
+links_from:
+- title: CLI reference - Claude Code Docs
+  path: ./cli-reference.md
+- title: Use Claude Code Desktop - Claude Code Docs
+  path: ./desktop.md
+- title: Environment variables - Claude Code Docs
+  path: ./env-vars.md
+- title: Error reference - Claude Code Docs
+  path: ./errors.md
+---
+[Skip to main content](./authentication.md)
+
+[Claude Code Docs home page![light logo](https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/logo/light.svg?fit=max&auto=format&n=c5r9_6tjPMzFdDDT&q=85&s=78fd01ff4f4340295a4f66e2ea54903c)![dark logo](https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/logo/dark.svg?fit=max&auto=format&n=c5r9_6tjPMzFdDDT&q=85&s=1298a0c3b3a1da603b190d0de0e31712)](https://code.claude.com/docs/en/overview)
+
+![US](https://d3gk2c5xim1je2.cloudfront.net/flags/US.svg)
+
+English
+
+Search...
+
+⌘KAsk AI
+
+Search...
+
+Navigation
+
+Administration
+
+Authentication
+
+[Getting started](https://code.claude.com/docs/en/overview)
+[Build with Claude Code](https://code.claude.com/docs/en/sub-agents)
+[Deployment](https://code.claude.com/docs/en/third-party-integrations)
+[Administration](https://code.claude.com/docs/en/setup)
+[Configuration](https://code.claude.com/docs/en/settings)
+[Reference](./cli-reference.md)
+[Agent SDK](./agent-sdk/overview.md)
+[What's New](https://code.claude.com/docs/en/whats-new)
+[Resources](https://code.claude.com/docs/en/legal-and-compliance)
+
+On this page
+
+*   [Log in to Claude Code](./authentication.md)
+    
+*   [Set up team authentication](./authentication.md)
+    
+*   [Claude for Teams or Enterprise](./authentication.md)
+    
+*   [Claude Console authentication](./authentication.md)
+    
+*   [Cloud provider authentication](./authentication.md)
+    
+*   [Credential management](./authentication.md)
+    
+*   [Authentication precedence](./authentication.md)
+    
+*   [Generate a long-lived token](./authentication.md)
+    
+
+Claude Code supports multiple authentication methods depending on your setup. Individual users can log in with a Claude.ai account, while teams can use Claude for Teams or Enterprise, the Claude Console, or a cloud provider like Amazon Bedrock, Google Vertex AI, or Microsoft Foundry.
+
+[​](./authentication.md)
+
+Log in to Claude Code
+--------------------------------------------------------------------------------------------------
+
+After [installing Claude Code](https://code.claude.com/docs/en/setup#install-claude-code)
+, run `claude` in your terminal. On first launch, Claude Code opens a browser window for you to log in. If the browser doesn’t open automatically, press `c` to copy the login URL to your clipboard, then paste it into your browser. If your browser shows a login code instead of redirecting back after you sign in, paste it into the terminal at the `Paste code here if prompted` prompt. You can authenticate with any of these account types:
+
+*   **Claude Pro or Max subscription**: log in with your Claude.ai account. Subscribe at [claude.com/pricing](https://claude.com/pricing?utm_source=claude_code&utm_medium=docs&utm_content=authentication_pro_max)
+    .
+*   **Claude for Teams or Enterprise**: log in with the Claude.ai account your team admin invited you to.
+*   **Claude Console**: log in with your Console credentials. Your admin must have [invited you](./authentication.md)
+     first.
+*   **Cloud providers**: if your organization uses [Amazon Bedrock](./amazon-bedrock.md)
+    , [Google Vertex AI](https://code.claude.com/docs/en/google-vertex-ai)
+    , or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry)
+    , set the required environment variables before running `claude`. No browser login is needed.
+
+To log out and re-authenticate, type `/logout` at the Claude Code prompt. If you’re having trouble logging in, see [authentication troubleshooting](https://code.claude.com/docs/en/troubleshooting#authentication-issues)
+.
+
+[​](./authentication.md)
+
+Set up team authentication
+------------------------------------------------------------------------------------------------------------
+
+For teams and organizations, you can configure Claude Code access in one of these ways:
+
+*   [Claude for Teams or Enterprise](./authentication.md)
+    , recommended for most teams
+*   [Claude Console](./authentication.md)
+    
+*   [Amazon Bedrock](./amazon-bedrock.md)
+    
+*   [Google Vertex AI](https://code.claude.com/docs/en/google-vertex-ai)
+    
+*   [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry)
+    
+
+### 
+
+[​](./authentication.md)
+
+Claude for Teams or Enterprise
+
+[Claude for Teams](https://claude.com/pricing?utm_source=claude_code&utm_medium=docs&utm_content=authentication_teams#team-&-enterprise)
+ and [Claude for Enterprise](https://anthropic.com/contact-sales?utm_source=claude_code&utm_medium=docs&utm_content=authentication_enterprise)
+ provide the best experience for organizations using Claude Code. Team members get access to both Claude Code and Claude on the web with centralized billing and team management.
+
+*   **Claude for Teams**: self-service plan with collaboration features, admin tools, and billing management. Best for smaller teams.
+*   **Claude for Enterprise**: adds SSO, domain capture, role-based permissions, compliance API, and managed policy settings for organization-wide Claude Code configurations. Best for larger organizations with security and compliance requirements.
+
+1
+
+[](./authentication.md)
+
+Subscribe
+
+Subscribe to [Claude for Teams](https://claude.com/pricing?utm_source=claude_code&utm_medium=docs&utm_content=authentication_teams_step#team-&-enterprise)
+ or contact sales for [Claude for Enterprise](https://anthropic.com/contact-sales?utm_source=claude_code&utm_medium=docs&utm_content=authentication_enterprise_step)
+.
+
+2
+
+[](./authentication.md)
+
+Invite team members
+
+Invite team members from the admin dashboard.
+
+3
+
+[](./authentication.md)
+
+Install and log in
+
+Team members install Claude Code and log in with their Claude.ai accounts.
+
+### 
+
+[​](./authentication.md)
+
+Claude Console authentication
+
+For organizations that prefer API-based billing, you can set up access through the Claude Console.
+
+1
+
+[](./authentication.md)
+
+Create or use a Console account
+
+Use your existing Claude Console account or create a new one.
+
+2
+
+[](./authentication.md)
+
+Add users
+
+You can add users through either method:
+
+*   Bulk invite users from within the Console: Settings -> Members -> Invite
+*   [Set up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)
+    
+
+3
+
+[](./authentication.md)
+
+Assign roles
+
+When inviting users, assign one of:
+
+*   **Claude Code** role: users can only create Claude Code API keys
+*   **Developer** role: users can create any kind of API key
+
+4
+
+[](./authentication.md)
+
+Users complete setup
+
+Each invited user needs to:
+
+*   Accept the Console invite
+*   [Check system requirements](https://code.claude.com/docs/en/setup#system-requirements)
+    
+*   [Install Claude Code](https://code.claude.com/docs/en/setup#install-claude-code)
+    
+*   Log in with Console account credentials
+
+### 
+
+[​](./authentication.md)
+
+Cloud provider authentication
+
+For teams using Amazon Bedrock, Google Vertex AI, or Microsoft Foundry:
+
+1
+
+[](./authentication.md)
+
+Follow provider setup
+
+Follow the [Bedrock docs](./amazon-bedrock.md)
+, [Vertex docs](https://code.claude.com/docs/en/google-vertex-ai)
+, or [Microsoft Foundry docs](https://code.claude.com/docs/en/microsoft-foundry)
+.
+
+2
+
+[](./authentication.md)
+
+Distribute configuration
+
+Distribute the environment variables and instructions for generating cloud credentials to your users. Read more about how to [manage configuration here](https://code.claude.com/docs/en/settings)
+.
+
+3
+
+[](./authentication.md)
+
+Install Claude Code
+
+Users can [install Claude Code](https://code.claude.com/docs/en/setup#install-claude-code)
+.
+
+[​](./authentication.md)
+
+Credential management
+--------------------------------------------------------------------------------------------------
+
+Claude Code securely manages your authentication credentials:
+
+*   **Storage location**: on macOS, credentials are stored in the encrypted macOS Keychain. On Linux and Windows, credentials are stored in `~/.claude/.credentials.json`, or under `$CLAUDE_CONFIG_DIR` if that variable is set. On Linux, the file is written with mode `0600`; on Windows, it inherits the access controls of your user profile directory.
+*   **Supported authentication types**: Claude.ai credentials, Claude API credentials, Azure Auth, Bedrock Auth, and Vertex Auth.
+*   **Custom credential scripts**: the [`apiKeyHelper`](https://code.claude.com/docs/en/settings#available-settings)
+     setting can be configured to run a shell script that returns an API key.
+*   **Refresh intervals**: by default, `apiKeyHelper` is called after 5 minutes or on HTTP 401 response. Set `CLAUDE_CODE_API_KEY_HELPER_TTL_MS` environment variable for custom refresh intervals.
+*   **Slow helper notice**: if `apiKeyHelper` takes longer than 10 seconds to return a key, Claude Code displays a warning notice in the prompt bar showing the elapsed time. If you see this notice regularly, check whether your credential script can be optimized.
+
+`apiKeyHelper`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_AUTH_TOKEN` apply to terminal CLI sessions only. Claude Desktop and remote sessions use OAuth exclusively and do not call `apiKeyHelper` or read API key environment variables.
+
+### 
+
+[​](./authentication.md)
+
+Authentication precedence
+
+When multiple credentials are present, Claude Code chooses one in this order:
+
+1.  Cloud provider credentials, when `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY` is set. See [third-party integrations](https://code.claude.com/docs/en/third-party-integrations)
+     for setup.
+2.  `ANTHROPIC_AUTH_TOKEN` environment variable. Sent as the `Authorization: Bearer` header. Use this when routing through an [LLM gateway or proxy](https://code.claude.com/docs/en/llm-gateway)
+     that authenticates with bearer tokens rather than Anthropic API keys.
+3.  `ANTHROPIC_API_KEY` environment variable. Sent as the `X-Api-Key` header. Use this for direct Anthropic API access with a key from the [Claude Console](https://platform.claude.com/)
+    . In interactive mode, you are prompted once to approve or decline the key, and your choice is remembered. To change it later, use the “Use custom API key” toggle in `/config`. In non-interactive mode (`-p`), the key is always used when present.
+4.  [`apiKeyHelper`](https://code.claude.com/docs/en/settings#available-settings)
+     script output. Use this for dynamic or rotating credentials, such as short-lived tokens fetched from a vault.
+5.  `CLAUDE_CODE_OAUTH_TOKEN` environment variable. A long-lived OAuth token generated by [`claude setup-token`](./authentication.md)
+    . Use this for CI pipelines and scripts where browser login isn’t available.
+6.  Subscription OAuth credentials from `/login`. This is the default for Claude Pro, Max, Team, and Enterprise users.
+
+If you have an active Claude subscription but also have `ANTHROPIC_API_KEY` set in your environment, the API key takes precedence once approved. This can cause authentication failures if the key belongs to a disabled or expired organization. Run `unset ANTHROPIC_API_KEY` to fall back to your subscription, and check `/status` to confirm which method is active. [Claude Code on the Web](./claude-code-on-the-web.md)
+ always uses your subscription credentials. `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` in the sandbox environment do not override them.
+
+### 
+
+[​](./authentication.md)
+
+Generate a long-lived token
+
+For CI pipelines, scripts, or other environments where interactive browser login isn’t available, generate a one-year OAuth token with `claude setup-token`:
+
+    claude setup-token
+    
+
+The command walks you through OAuth authorization and prints a token to the terminal. It does not save the token anywhere; copy it and set it as the `CLAUDE_CODE_OAUTH_TOKEN` environment variable wherever you want to authenticate:
+
+    export CLAUDE_CODE_OAUTH_TOKEN=your-token
+    
+
+This token authenticates with your Claude subscription and requires a Pro, Max, Team, or Enterprise plan. It is scoped to inference only and cannot establish [Remote Control](https://code.claude.com/docs/en/remote-control)
+ sessions. [Bare mode](https://code.claude.com/docs/en/headless#start-faster-with-bare-mode)
+ does not read `CLAUDE_CODE_OAUTH_TOKEN`. If your script passes `--bare`, authenticate with `ANTHROPIC_API_KEY` or an `apiKeyHelper` instead.
+
+Was this page helpful?
+
+YesNo
+
+[Advanced setup](https://code.claude.com/docs/en/setup)
+[Security](https://code.claude.com/docs/en/security)
+
+⌘I
+
+Assistant
+
+Responses are generated using AI and may contain mistakes.
+
+<!-- LLM NAVIGATION: This page is part of a knowledge graph.
+See frontmatter for links_to (outgoing) and links_from (incoming).
+Use relative paths to traverse the graph. -->
+
+<!-- LLM Navigation
+Related pages (outgoing):
+  - ./agent-sdk/overview.md
+  - ./amazon-bedrock.md
+  - ./claude-code-on-the-web.md
+  - ./cli-reference.md
+Pages linking here:
+  - CLI reference - Claude Code Docs: ./cli-reference.md
+  - Use Claude Code Desktop - Claude Code Docs: ./desktop.md
+  - Environment variables - Claude Code Docs: ./env-vars.md
+  - Error reference - Claude Code Docs: ./errors.md
+-->

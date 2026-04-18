@@ -1,0 +1,14 @@
+{
+  "name": "archaeus-plugins",
+  "owner": {
+    "name": "Archaeus Labs",
+    "url": "https://archaeus.ai"
+  },
+  "plugins": [
+    {
+      "name": "agent-sdk-sidekick",
+      "source": "./",
+      "description": "Deploy Claude Code prototypes as Agent SDK projects with current, bundled documentation."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "agent-sdk-sidekick",
+  "version": "1.0.0",
+  "description": "Deploy Claude Code prototypes as Agent SDK projects with current, bundled documentation. Never guess at SDK patterns from stale training data — this skill has the actual docs.",
+  "author": {
+    "name": "Timothy Biondollo",
+    "email": "tim@archaeus.ai"
+  },
+  "homepage": "https://github.com/itsanamune/agent-sdk-sidekick",
+  "repository": "https://github.com/itsanamune/agent-sdk-sidekick",
+  "license": "MIT",
+  "keywords": ["agent-sdk", "deployment", "claude-code", "sdk", "hosting", "deploy"]
+}

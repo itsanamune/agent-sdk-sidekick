@@ -1,0 +1,3976 @@
+---
+title: Agent SDK reference - TypeScript - Claude Code Docs
+canonical_url: https://code.claude.com/docs/en/agent-sdk/typescript
+description: Complete API reference for the TypeScript Agent SDK, including all functions,
+  types, and interfaces.
+crawled_at: '2026-04-18T15:30:23.532164+00:00'
+links_to:
+- ../cli-reference.md
+- ../common-workflows.md
+- ../env-vars.md
+- ./claude-code-features.md
+- ./cost-tracking.md
+- ./file-checkpointing.md
+- ./hooks.md
+- ./modifying-system-prompts.md
+- ./overview.md
+- ./permissions.md
+- ./plugins.md
+- ./python.md
+- ./secure-deployment.md
+- ./structured-outputs.md
+- ./typescript-v2-preview.md
+- ./user-input.md
+links_from:
+- title: How the agent loop works - Claude Code Docs
+  path: ./agent-loop.md
+- title: Use Claude Code features in the SDK - Claude Code Docs
+  path: ./claude-code-features.md
+- title: Track cost and usage - Claude Code Docs
+  path: ./cost-tracking.md
+- title: Give Claude custom tools - Claude Code Docs
+  path: ./custom-tools.md
+- title: Rewind file changes with checkpointing - Claude Code Docs
+  path: ./file-checkpointing.md
+- title: Intercept and control agent behavior with hooks - Claude Code Docs
+  path: ./hooks.md
+- title: Hosting the Agent SDK - Claude Code Docs
+  path: ./hosting.md
+- title: Connect to external tools with MCP - Claude Code Docs
+  path: ./mcp.md
+- title: Migrate to Claude Agent SDK - Claude Code Docs
+  path: ./migration-guide.md
+- title: Modifying system prompts - Claude Code Docs
+  path: ./modifying-system-prompts.md
+- title: Agent SDK overview - Claude Code Docs
+  path: ./overview.md
+- title: Agent SDK reference - Python - Claude Code Docs
+  path: ./python.md
+- title: Quickstart - Claude Code Docs
+  path: ./quickstart.md
+- title: Securely deploying AI agents - Claude Code Docs
+  path: ./secure-deployment.md
+- title: Work with sessions - Claude Code Docs
+  path: ./sessions.md
+- title: Agent Skills in the SDK - Claude Code Docs
+  path: ./skills.md
+- title: Slash Commands in the SDK - Claude Code Docs
+  path: ./slash-commands.md
+- title: Subagents in the SDK - Claude Code Docs
+  path: ./subagents.md
+- title: Todo Lists - Claude Code Docs
+  path: ./todo-tracking.md
+- title: Scale to many tools with tool search - Claude Code Docs
+  path: ./tool-search.md
+- title: TypeScript SDK V2 interface (preview) - Claude Code Docs
+  path: ./typescript-v2-preview.md
+- title: Handle approvals and user input - Claude Code Docs
+  path: ./user-input.md
+---
+[Skip to main content](./typescript.md)
+
+[Claude Code Docs home page![light logo](https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/logo/light.svg?fit=max&auto=format&n=c5r9_6tjPMzFdDDT&q=85&s=78fd01ff4f4340295a4f66e2ea54903c)![dark logo](https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/logo/dark.svg?fit=max&auto=format&n=c5r9_6tjPMzFdDDT&q=85&s=1298a0c3b3a1da603b190d0de0e31712)](https://code.claude.com/docs/en/overview)
+
+![US](https://d3gk2c5xim1je2.cloudfront.net/flags/US.svg)
+
+English
+
+Search...
+
+Ctrl KAsk AI
+
+Search...
+
+Navigation
+
+SDK references
+
+Agent SDK reference - TypeScript
+
+[Getting started](https://code.claude.com/docs/en/overview)
+[Build with Claude Code](https://code.claude.com/docs/en/sub-agents)
+[Deployment](https://code.claude.com/docs/en/third-party-integrations)
+[Administration](https://code.claude.com/docs/en/setup)
+[Configuration](https://code.claude.com/docs/en/settings)
+[Reference](../cli-reference.md)
+[Agent SDK](./overview.md)
+[What's New](https://code.claude.com/docs/en/whats-new)
+[Resources](https://code.claude.com/docs/en/legal-and-compliance)
+
+On this page
+
+*   [Installation](./typescript.md)
+    
+*   [Functions](./typescript.md)
+    
+*   [query()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [Returns](./typescript.md)
+    
+*   [startup()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [Returns](./typescript.md)
+    
+*   [Example](./typescript.md)
+    
+*   [tool()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [ToolAnnotations](./typescript.md)
+    
+*   [createSdkMcpServer()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [listSessions()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [Return type: SDKSessionInfo](./typescript.md)
+    
+*   [Example](./typescript.md)
+    
+*   [getSessionMessages()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [Return type: SessionMessage](./typescript.md)
+    
+*   [Example](./typescript.md)
+    
+*   [getSessionInfo()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [renameSession()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [tagSession()](./typescript.md)
+    
+*   [Parameters](./typescript.md)
+    
+*   [Types](./typescript.md)
+    
+*   [Options](./typescript.md)
+    
+*   [Query object](./typescript.md)
+    
+*   [Methods](./typescript.md)
+    
+*   [WarmQuery](./typescript.md)
+    
+*   [Methods](./typescript.md)
+    
+*   [SDKControlInitializeResponse](./typescript.md)
+    
+*   [AgentDefinition](./typescript.md)
+    
+*   [AgentMcpServerSpec](./typescript.md)
+    
+*   [SettingSource](./typescript.md)
+    
+*   [Default behavior](./typescript.md)
+    
+*   [Why use settingSources](./typescript.md)
+    
+*   [Settings precedence](./typescript.md)
+    
+*   [PermissionMode](./typescript.md)
+    
+*   [CanUseTool](./typescript.md)
+    
+*   [PermissionResult](./typescript.md)
+    
+*   [ToolConfig](./typescript.md)
+    
+*   [McpServerConfig](./typescript.md)
+    
+*   [McpStdioServerConfig](./typescript.md)
+    
+*   [McpSSEServerConfig](./typescript.md)
+    
+*   [McpHttpServerConfig](./typescript.md)
+    
+*   [McpSdkServerConfigWithInstance](./typescript.md)
+    
+*   [McpClaudeAIProxyServerConfig](./typescript.md)
+    
+*   [SdkPluginConfig](./typescript.md)
+    
+*   [Message Types](./typescript.md)
+    
+*   [SDKMessage](./typescript.md)
+    
+*   [SDKAssistantMessage](./typescript.md)
+    
+*   [SDKUserMessage](./typescript.md)
+    
+*   [SDKUserMessageReplay](./typescript.md)
+    
+*   [SDKResultMessage](./typescript.md)
+    
+*   [SDKSystemMessage](./typescript.md)
+    
+*   [SDKPartialAssistantMessage](./typescript.md)
+    
+*   [SDKCompactBoundaryMessage](./typescript.md)
+    
+*   [SDKPluginInstallMessage](./typescript.md)
+    
+*   [SDKPermissionDenial](./typescript.md)
+    
+*   [Hook Types](./typescript.md)
+    
+*   [HookEvent](./typescript.md)
+    
+*   [HookCallback](./typescript.md)
+    
+*   [HookCallbackMatcher](./typescript.md)
+    
+*   [HookInput](./typescript.md)
+    
+*   [BaseHookInput](./typescript.md)
+    
+*   [PreToolUseHookInput](./typescript.md)
+    
+*   [PostToolUseHookInput](./typescript.md)
+    
+*   [PostToolUseFailureHookInput](./typescript.md)
+    
+*   [NotificationHookInput](./typescript.md)
+    
+*   [UserPromptSubmitHookInput](./typescript.md)
+    
+*   [SessionStartHookInput](./typescript.md)
+    
+*   [SessionEndHookInput](./typescript.md)
+    
+*   [StopHookInput](./typescript.md)
+    
+*   [SubagentStartHookInput](./typescript.md)
+    
+*   [SubagentStopHookInput](./typescript.md)
+    
+*   [PreCompactHookInput](./typescript.md)
+    
+*   [PermissionRequestHookInput](./typescript.md)
+    
+*   [SetupHookInput](./typescript.md)
+    
+*   [TeammateIdleHookInput](./typescript.md)
+    
+*   [TaskCompletedHookInput](./typescript.md)
+    
+*   [ConfigChangeHookInput](./typescript.md)
+    
+*   [WorktreeCreateHookInput](./typescript.md)
+    
+*   [WorktreeRemoveHookInput](./typescript.md)
+    
+*   [HookJSONOutput](./typescript.md)
+    
+*   [AsyncHookJSONOutput](./typescript.md)
+    
+*   [SyncHookJSONOutput](./typescript.md)
+    
+*   [Tool Input Types](./typescript.md)
+    
+*   [ToolInputSchemas](./typescript.md)
+    
+*   [Agent](./typescript.md)
+    
+*   [AskUserQuestion](./typescript.md)
+    
+*   [Bash](./typescript.md)
+    
+*   [Monitor](./typescript.md)
+    
+*   [TaskOutput](./typescript.md)
+    
+*   [Edit](./typescript.md)
+    
+*   [Read](./typescript.md)
+    
+*   [Write](./typescript.md)
+    
+*   [Glob](./typescript.md)
+    
+*   [Grep](./typescript.md)
+    
+*   [TaskStop](./typescript.md)
+    
+*   [NotebookEdit](./typescript.md)
+    
+*   [WebFetch](./typescript.md)
+    
+*   [WebSearch](./typescript.md)
+    
+*   [TodoWrite](./typescript.md)
+    
+*   [ExitPlanMode](./typescript.md)
+    
+*   [ListMcpResources](./typescript.md)
+    
+*   [ReadMcpResource](./typescript.md)
+    
+*   [Config](./typescript.md)
+    
+*   [EnterWorktree](./typescript.md)
+    
+*   [Tool Output Types](./typescript.md)
+    
+*   [ToolOutputSchemas](./typescript.md)
+    
+*   [Agent](./typescript.md)
+    
+*   [AskUserQuestion](./typescript.md)
+    
+*   [Bash](./typescript.md)
+    
+*   [Monitor](./typescript.md)
+    
+*   [Edit](./typescript.md)
+    
+*   [Read](./typescript.md)
+    
+*   [Write](./typescript.md)
+    
+*   [Glob](./typescript.md)
+    
+*   [Grep](./typescript.md)
+    
+*   [TaskStop](./typescript.md)
+    
+*   [NotebookEdit](./typescript.md)
+    
+*   [WebFetch](./typescript.md)
+    
+*   [WebSearch](./typescript.md)
+    
+*   [TodoWrite](./typescript.md)
+    
+*   [ExitPlanMode](./typescript.md)
+    
+*   [ListMcpResources](./typescript.md)
+    
+*   [ReadMcpResource](./typescript.md)
+    
+*   [Config](./typescript.md)
+    
+*   [EnterWorktree](./typescript.md)
+    
+*   [Permission Types](./typescript.md)
+    
+*   [PermissionUpdate](./typescript.md)
+    
+*   [PermissionBehavior](./typescript.md)
+    
+*   [PermissionUpdateDestination](./typescript.md)
+    
+*   [PermissionRuleValue](./typescript.md)
+    
+*   [Other Types](./typescript.md)
+    
+*   [ApiKeySource](./typescript.md)
+    
+*   [SdkBeta](./typescript.md)
+    
+*   [SlashCommand](./typescript.md)
+    
+*   [ModelInfo](./typescript.md)
+    
+*   [AgentInfo](./typescript.md)
+    
+*   [McpServerStatus](./typescript.md)
+    
+*   [McpServerStatusConfig](./typescript.md)
+    
+*   [AccountInfo](./typescript.md)
+    
+*   [ModelUsage](./typescript.md)
+    
+*   [ConfigScope](./typescript.md)
+    
+*   [NonNullableUsage](./typescript.md)
+    
+*   [Usage](./typescript.md)
+    
+*   [CallToolResult](./typescript.md)
+    
+*   [ThinkingConfig](./typescript.md)
+    
+*   [SpawnedProcess](./typescript.md)
+    
+*   [SpawnOptions](./typescript.md)
+    
+*   [McpSetServersResult](./typescript.md)
+    
+*   [RewindFilesResult](./typescript.md)
+    
+*   [SDKStatusMessage](./typescript.md)
+    
+*   [SDKTaskNotificationMessage](./typescript.md)
+    
+*   [SDKToolUseSummaryMessage](./typescript.md)
+    
+*   [SDKHookStartedMessage](./typescript.md)
+    
+*   [SDKHookProgressMessage](./typescript.md)
+    
+*   [SDKHookResponseMessage](./typescript.md)
+    
+*   [SDKToolProgressMessage](./typescript.md)
+    
+*   [SDKAuthStatusMessage](./typescript.md)
+    
+*   [SDKTaskStartedMessage](./typescript.md)
+    
+*   [SDKTaskProgressMessage](./typescript.md)
+    
+*   [SDKFilesPersistedEvent](./typescript.md)
+    
+*   [SDKRateLimitEvent](./typescript.md)
+    
+*   [SDKLocalCommandOutputMessage](./typescript.md)
+    
+*   [SDKPromptSuggestionMessage](./typescript.md)
+    
+*   [AbortError](./typescript.md)
+    
+*   [Sandbox Configuration](./typescript.md)
+    
+*   [SandboxSettings](./typescript.md)
+    
+*   [Example usage](./typescript.md)
+    
+*   [SandboxNetworkConfig](./typescript.md)
+    
+*   [SandboxFilesystemConfig](./typescript.md)
+    
+*   [Permissions Fallback for Unsandboxed Commands](./typescript.md)
+    
+*   [See also](./typescript.md)
+    
+
+**Try the new V2 interface (preview):** A simplified interface with `send()` and `stream()` patterns is now available, making multi-turn conversations easier. [Learn more about the TypeScript V2 preview](./typescript-v2-preview.md)
+
+[​](./typescript.md)
+
+Installation
+--------------------------------------------------------------------------------------
+
+    npm install @anthropic-ai/claude-agent-sdk
+    
+
+The SDK bundles a native Claude Code binary for your platform as an optional dependency such as `@anthropic-ai/claude-agent-sdk-darwin-arm64`. You don’t need to install Claude Code separately. If your package manager skips optional dependencies, the SDK throws `Native CLI binary for <platform> not found`; set [`pathToClaudeCodeExecutable`](./typescript.md)
+ to a separately installed `claude` binary instead.
+
+[​](./typescript.md)
+
+Functions
+--------------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`query()`
+
+The primary function for interacting with Claude Code. Creates an async generator that streams messages as they arrive.
+
+    function query({
+      prompt,
+      options
+    }: {
+      prompt: string | AsyncIterable<SDKUserMessage>;
+      options?: Options;
+    }): Query;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `prompt` | `string \| AsyncIterable<`[`SDKUserMessage`](./typescript.md)<br>`>` | The input prompt as a string or async iterable for streaming mode |
+| `options` | [`Options`](./typescript.md) | Optional configuration object (see Options type below) |
+
+#### 
+
+[​](./typescript.md)
+
+Returns
+
+Returns a [`Query`](./typescript.md)
+ object that extends `AsyncGenerator<`[`SDKMessage`](./typescript.md)
+`, void>` with additional methods.
+
+### 
+
+[​](./typescript.md)
+
+`startup()`
+
+Pre-warms the CLI subprocess by spawning it and completing the initialize handshake before a prompt is available. The returned [`WarmQuery`](./typescript.md)
+ handle accepts a prompt later and writes it to an already-ready process, so the first `query()` call resolves without paying subprocess spawn and initialization cost inline.
+
+    function startup(params?: {
+      options?: Options;
+      initializeTimeoutMs?: number;
+    }): Promise<WarmQuery>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `options` | [`Options`](./typescript.md) | Optional configuration object. Same as the `options` parameter to `query()` |
+| `initializeTimeoutMs` | `number` | Maximum time in milliseconds to wait for subprocess initialization. Defaults to `60000`. If initialization does not complete in time, the promise rejects with a timeout error |
+
+#### 
+
+[​](./typescript.md)
+
+Returns
+
+Returns a `Promise<`[`WarmQuery`](./typescript.md)
+`>` that resolves once the subprocess has spawned and completed its initialize handshake.
+
+#### 
+
+[​](./typescript.md)
+
+Example
+
+Call `startup()` early, for example on application boot, then call `.query()` on the returned handle once a prompt is ready. This moves subprocess spawn and initialization out of the critical path.
+
+    import { startup } from "@anthropic-ai/claude-agent-sdk";
+    
+    // Pay startup cost upfront
+    const warm = await startup({ options: { maxTurns: 3 } });
+    
+    // Later, when a prompt is ready, this is immediate
+    for await (const message of warm.query("What files are here?")) {
+      console.log(message);
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`tool()`
+
+Creates a type-safe MCP tool definition for use with SDK MCP servers.
+
+    function tool<Schema extends AnyZodRawShape>(
+      name: string,
+      description: string,
+      inputSchema: Schema,
+      handler: (args: InferShape<Schema>, extra: unknown) => Promise<CallToolResult>,
+      extras?: { annotations?: ToolAnnotations }
+    ): SdkMcpToolDefinition<Schema>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | The name of the tool |
+| `description` | `string` | A description of what the tool does |
+| `inputSchema` | `Schema extends AnyZodRawShape` | Zod schema defining the tool’s input parameters (supports both Zod 3 and Zod 4) |
+| `handler` | `(args, extra) => Promise<`[`CallToolResult`](./typescript.md)<br>`>` | Async function that executes the tool logic |
+| `extras` | `{ annotations?:` [`ToolAnnotations`](./typescript.md)<br> `}` | Optional MCP tool annotations providing behavioral hints to clients |
+
+#### 
+
+[​](./typescript.md)
+
+`ToolAnnotations`
+
+Re-exported from `@modelcontextprotocol/sdk/types.js`. All fields are optional hints; clients should not rely on them for security decisions.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `undefined` | Human-readable title for the tool |
+| `readOnlyHint` | `boolean` | `false` | If `true`, the tool does not modify its environment |
+| `destructiveHint` | `boolean` | `true` | If `true`, the tool may perform destructive updates (only meaningful when `readOnlyHint` is `false`) |
+| `idempotentHint` | `boolean` | `false` | If `true`, repeated calls with the same arguments have no additional effect (only meaningful when `readOnlyHint` is `false`) |
+| `openWorldHint` | `boolean` | `true` | If `true`, the tool interacts with external entities (for example, web search). If `false`, the tool’s domain is closed (for example, a memory tool) |
+
+    import { tool } from "@anthropic-ai/claude-agent-sdk";
+    import { z } from "zod";
+    
+    const searchTool = tool(
+      "search",
+      "Search the web",
+      { query: z.string() },
+      async ({ query }) => {
+        return { content: [{ type: "text", text: `Results for: ${query}` }] };
+      },
+      { annotations: { readOnlyHint: true, openWorldHint: true } }
+    );
+    
+
+### 
+
+[​](./typescript.md)
+
+`createSdkMcpServer()`
+
+Creates an MCP server instance that runs in the same process as your application.
+
+    function createSdkMcpServer(options: {
+      name: string;
+      version?: string;
+      tools?: Array<SdkMcpToolDefinition<any>>;
+    }): McpSdkServerConfigWithInstance;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `options.name` | `string` | The name of the MCP server |
+| `options.version` | `string` | Optional version string |
+| `options.tools` | `Array<SdkMcpToolDefinition>` | Array of tool definitions created with [`tool()`](./typescript.md) |
+
+### 
+
+[​](./typescript.md)
+
+`listSessions()`
+
+Discovers and lists past sessions with light metadata. Filter by project directory or list sessions across all projects.
+
+    function listSessions(options?: ListSessionsOptions): Promise<SDKSessionInfo[]>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options.dir` | `string` | `undefined` | Directory to list sessions for. When omitted, returns sessions across all projects |
+| `options.limit` | `number` | `undefined` | Maximum number of sessions to return |
+| `options.includeWorktrees` | `boolean` | `true` | When `dir` is inside a git repository, include sessions from all worktree paths |
+
+#### 
+
+[​](./typescript.md)
+
+Return type: `SDKSessionInfo`
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `sessionId` | `string` | Unique session identifier (UUID) |
+| `summary` | `string` | Display title: custom title, auto-generated summary, or first prompt |
+| `lastModified` | `number` | Last modified time in milliseconds since epoch |
+| `fileSize` | `number \| undefined` | Session file size in bytes. Only populated for local JSONL storage |
+| `customTitle` | `string \| undefined` | User-set session title (via `/rename`) |
+| `firstPrompt` | `string \| undefined` | First meaningful user prompt in the session |
+| `gitBranch` | `string \| undefined` | Git branch at the end of the session |
+| `cwd` | `string \| undefined` | Working directory for the session |
+| `tag` | `string \| undefined` | User-set session tag (see [`tagSession()`](./typescript.md)<br>) |
+| `createdAt` | `number \| undefined` | Creation time in milliseconds since epoch, from the first entry’s timestamp |
+
+#### 
+
+[​](./typescript.md)
+
+Example
+
+Print the 10 most recent sessions for a project. Results are sorted by `lastModified` descending, so the first item is the newest. Omit `dir` to search across all projects.
+
+    import { listSessions } from "@anthropic-ai/claude-agent-sdk";
+    
+    const sessions = await listSessions({ dir: "/path/to/project", limit: 10 });
+    
+    for (const session of sessions) {
+      console.log(`${session.summary} (${session.sessionId})`);
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`getSessionMessages()`
+
+Reads user and assistant messages from a past session transcript.
+
+    function getSessionMessages(
+      sessionId: string,
+      options?: GetSessionMessagesOptions
+    ): Promise<SessionMessage[]>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sessionId` | `string` | required | Session UUID to read (see `listSessions()`) |
+| `options.dir` | `string` | `undefined` | Project directory to find the session in. When omitted, searches all projects |
+| `options.limit` | `number` | `undefined` | Maximum number of messages to return |
+| `options.offset` | `number` | `undefined` | Number of messages to skip from the start |
+
+#### 
+
+[​](./typescript.md)
+
+Return type: `SessionMessage`
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `type` | `"user" \| "assistant"` | Message role |
+| `uuid` | `string` | Unique message identifier |
+| `session_id` | `string` | Session this message belongs to |
+| `message` | `unknown` | Raw message payload from the transcript |
+| `parent_tool_use_id` | `null` | Reserved |
+
+#### 
+
+[​](./typescript.md)
+
+Example
+
+    import { listSessions, getSessionMessages } from "@anthropic-ai/claude-agent-sdk";
+    
+    const [latest] = await listSessions({ dir: "/path/to/project", limit: 1 });
+    
+    if (latest) {
+      const messages = await getSessionMessages(latest.sessionId, {
+        dir: "/path/to/project",
+        limit: 20
+      });
+    
+      for (const msg of messages) {
+        console.log(`[${msg.type}] ${msg.uuid}`);
+      }
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`getSessionInfo()`
+
+Reads metadata for a single session by ID without scanning the full project directory.
+
+    function getSessionInfo(
+      sessionId: string,
+      options?: GetSessionInfoOptions
+    ): Promise<SDKSessionInfo | undefined>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sessionId` | `string` | required | UUID of the session to look up |
+| `options.dir` | `string` | `undefined` | Project directory path. When omitted, searches all project directories |
+
+Returns [`SDKSessionInfo`](./typescript.md)
+, or `undefined` if the session is not found.
+
+### 
+
+[​](./typescript.md)
+
+`renameSession()`
+
+Renames a session by appending a custom-title entry. Repeated calls are safe; the most recent title wins.
+
+    function renameSession(
+      sessionId: string,
+      title: string,
+      options?: SessionMutationOptions
+    ): Promise<void>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sessionId` | `string` | required | UUID of the session to rename |
+| `title` | `string` | required | New title. Must be non-empty after trimming whitespace |
+| `options.dir` | `string` | `undefined` | Project directory path. When omitted, searches all project directories |
+
+### 
+
+[​](./typescript.md)
+
+`tagSession()`
+
+Tags a session. Pass `null` to clear the tag. Repeated calls are safe; the most recent tag wins.
+
+    function tagSession(
+      sessionId: string,
+      tag: string | null,
+      options?: SessionMutationOptions
+    ): Promise<void>;
+    
+
+#### 
+
+[​](./typescript.md)
+
+Parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sessionId` | `string` | required | UUID of the session to tag |
+| `tag` | `string \| null` | required | Tag string, or `null` to clear |
+| `options.dir` | `string` | `undefined` | Project directory path. When omitted, searches all project directories |
+
+[​](./typescript.md)
+
+Types
+------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`Options`
+
+Configuration object for the `query()` function.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `abortController` | `AbortController` | `new AbortController()` | Controller for cancelling operations |
+| `additionalDirectories` | `string[]` | `[]` | Additional directories Claude can access |
+| `agent` | `string` | `undefined` | Agent name for the main thread. The agent must be defined in the `agents` option or in settings |
+| `agents` | `Record<string, [`AgentDefinition`](#agent-definition)>` | `undefined` | Programmatically define subagents |
+| `allowDangerouslySkipPermissions` | `boolean` | `false` | Enable bypassing permissions. Required when using `permissionMode: 'bypassPermissions'` |
+| `allowedTools` | `string[]` | `[]` | Tools to auto-approve without prompting. This does not restrict Claude to only these tools; unlisted tools fall through to `permissionMode` and `canUseTool`. Use `disallowedTools` to block tools. See [Permissions](./permissions.md) |
+| `betas` | [`SdkBeta`](./typescript.md)<br>`[]` | `[]` | Enable beta features |
+| `canUseTool` | [`CanUseTool`](./typescript.md) | `undefined` | Custom permission function for tool usage |
+| `continue` | `boolean` | `false` | Continue the most recent conversation |
+| `cwd` | `string` | `process.cwd()` | Current working directory |
+| `debug` | `boolean` | `false` | Enable debug mode for the Claude Code process |
+| `debugFile` | `string` | `undefined` | Write debug logs to a specific file path. Implicitly enables debug mode |
+| `disallowedTools` | `string[]` | `[]` | Tools to always deny. Deny rules are checked first and override `allowedTools` and `permissionMode` (including `bypassPermissions`) |
+| `effort` | `'low' \| 'medium' \| 'high' \| 'xhigh' \| 'max'` | `'high'` | Controls how much effort Claude puts into its response. Works with adaptive thinking to guide thinking depth |
+| `enableFileCheckpointing` | `boolean` | `false` | Enable file change tracking for rewinding. See [File checkpointing](./file-checkpointing.md) |
+| `env` | `Record<string, string \| undefined>` | `process.env` | Environment variables. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
+| `executable` | `'bun' \| 'deno' \| 'node'` | Auto-detected | JavaScript runtime to use |
+| `executableArgs` | `string[]` | `[]` | Arguments to pass to the executable |
+| `extraArgs` | `Record<string, string \| null>` | `{}` | Additional arguments |
+| `fallbackModel` | `string` | `undefined` | Model to use if primary fails |
+| `forkSession` | `boolean` | `false` | When resuming with `resume`, fork to a new session ID instead of continuing the original session |
+| `hooks` | `Partial<Record<`[`HookEvent`](./typescript.md)<br>`,` [`HookCallbackMatcher`](./typescript.md)<br>`[]>>` | `{}` | Hook callbacks for events |
+| `includePartialMessages` | `boolean` | `false` | Include partial message events |
+| `maxBudgetUsd` | `number` | `undefined` | Stop the query when the client-side cost estimate reaches this USD value. Compared against the same estimate as `total_cost_usd`; see [Track cost and usage](./cost-tracking.md)<br> for accuracy caveats |
+| `maxThinkingTokens` | `number` | `undefined` | _Deprecated:_ Use `thinking` instead. Maximum tokens for thinking process |
+| `maxTurns` | `number` | `undefined` | Maximum agentic turns (tool-use round trips) |
+| `mcpServers` | `Record<string, [`McpServerConfig`](#mcp-server-config)>` | `{}` | MCP server configurations |
+| `model` | `string` | Default from CLI | Claude model to use |
+| `outputFormat` | `{ type: 'json_schema', schema: JSONSchema }` | `undefined` | Define output format for agent results. See [Structured outputs](./structured-outputs.md)<br> for details |
+| `pathToClaudeCodeExecutable` | `string` | Auto-resolved from bundled native binary | Path to Claude Code executable. Only needed if optional dependencies were skipped during install or your platform isn’t in the supported set |
+| `permissionMode` | [`PermissionMode`](./typescript.md) | `'default'` | Permission mode for the session |
+| `permissionPromptToolName` | `string` | `undefined` | MCP tool name for permission prompts |
+| `persistSession` | `boolean` | `true` | When `false`, disables session persistence to disk. Sessions cannot be resumed later |
+| `plugins` | [`SdkPluginConfig`](./typescript.md)<br>`[]` | `[]` | Load custom plugins from local paths. See [Plugins](./plugins.md)<br> for details |
+| `promptSuggestions` | `boolean` | `false` | Enable prompt suggestions. Emits a `prompt_suggestion` message after each turn with a predicted next user prompt |
+| `resume` | `string` | `undefined` | Session ID to resume |
+| `resumeSessionAt` | `string` | `undefined` | Resume session at a specific message UUID |
+| `sandbox` | [`SandboxSettings`](./typescript.md) | `undefined` | Configure sandbox behavior programmatically. See [Sandbox settings](./typescript.md)<br> for details |
+| `sessionId` | `string` | Auto-generated | Use a specific UUID for the session instead of auto-generating one |
+| `settingSources` | [`SettingSource`](./typescript.md)<br>`[]` | CLI defaults (all sources) | Control which filesystem settings to load. Pass `[]` to disable user, project, and local settings. Managed policy settings load regardless. See [Use Claude Code features](./claude-code-features.md) |
+| `spawnClaudeCodeProcess` | `(options: SpawnOptions) => SpawnedProcess` | `undefined` | Custom function to spawn the Claude Code process. Use to run Claude Code in VMs, containers, or remote environments |
+| `stderr` | `(data: string) => void` | `undefined` | Callback for stderr output |
+| `strictMcpConfig` | `boolean` | `false` | Enforce strict MCP validation |
+| `systemPrompt` | `string \| { type: 'preset'; preset: 'claude_code'; append?: string; excludeDynamicSections?: boolean }` | `undefined` (minimal prompt) | System prompt configuration. Pass a string for custom prompt, or `{ type: 'preset', preset: 'claude_code' }` to use Claude Code’s system prompt. When using the preset object form, add `append` to extend it with additional instructions, and set `excludeDynamicSections: true` to move per-session context into the first user message for [better prompt-cache reuse across machines](./modifying-system-prompts.md) |
+| `thinking` | [`ThinkingConfig`](./typescript.md) | `{ type: 'adaptive' }` for supported models | Controls Claude’s thinking/reasoning behavior. See [`ThinkingConfig`](./typescript.md)<br> for options |
+| `toolConfig` | [`ToolConfig`](./typescript.md) | `undefined` | Configuration for built-in tool behavior. See [`ToolConfig`](./typescript.md)<br> for details |
+| `tools` | `string[] \| { type: 'preset'; preset: 'claude_code' }` | `undefined` | Tool configuration. Pass an array of tool names or use the preset to get Claude Code’s default tools |
+
+### 
+
+[​](./typescript.md)
+
+`Query` object
+
+Interface returned by the `query()` function.
+
+    interface Query extends AsyncGenerator<SDKMessage, void> {
+      interrupt(): Promise<void>;
+      rewindFiles(
+        userMessageId: string,
+        options?: { dryRun?: boolean }
+      ): Promise<RewindFilesResult>;
+      setPermissionMode(mode: PermissionMode): Promise<void>;
+      setModel(model?: string): Promise<void>;
+      setMaxThinkingTokens(maxThinkingTokens: number | null): Promise<void>;
+      initializationResult(): Promise<SDKControlInitializeResponse>;
+      supportedCommands(): Promise<SlashCommand[]>;
+      supportedModels(): Promise<ModelInfo[]>;
+      supportedAgents(): Promise<AgentInfo[]>;
+      mcpServerStatus(): Promise<McpServerStatus[]>;
+      accountInfo(): Promise<AccountInfo>;
+      reconnectMcpServer(serverName: string): Promise<void>;
+      toggleMcpServer(serverName: string, enabled: boolean): Promise<void>;
+      setMcpServers(servers: Record<string, McpServerConfig>): Promise<McpSetServersResult>;
+      streamInput(stream: AsyncIterable<SDKUserMessage>): Promise<void>;
+      stopTask(taskId: string): Promise<void>;
+      close(): void;
+    }
+    
+
+#### 
+
+[​](./typescript.md)
+
+Methods
+
+| Method | Description |
+| --- | --- |
+| `interrupt()` | Interrupts the query (only available in streaming input mode) |
+| `rewindFiles(userMessageId, options?)` | Restores files to their state at the specified user message. Pass `{ dryRun: true }` to preview changes. Requires `enableFileCheckpointing: true`. See [File checkpointing](./file-checkpointing.md) |
+| `setPermissionMode()` | Changes the permission mode (only available in streaming input mode) |
+| `setModel()` | Changes the model (only available in streaming input mode) |
+| `setMaxThinkingTokens()` | _Deprecated:_ Use the `thinking` option instead. Changes the maximum thinking tokens |
+| `initializationResult()` | Returns the full initialization result including supported commands, models, account info, and output style configuration |
+| `supportedCommands()` | Returns available slash commands |
+| `supportedModels()` | Returns available models with display info |
+| `supportedAgents()` | Returns available subagents as [`AgentInfo`](./typescript.md)<br>`[]` |
+| `mcpServerStatus()` | Returns status of connected MCP servers |
+| `accountInfo()` | Returns account information |
+| `reconnectMcpServer(serverName)` | Reconnect an MCP server by name |
+| `toggleMcpServer(serverName, enabled)` | Enable or disable an MCP server by name |
+| `setMcpServers(servers)` | Dynamically replace the set of MCP servers for this session. Returns info about which servers were added, removed, and any errors |
+| `streamInput(stream)` | Stream input messages to the query for multi-turn conversations |
+| `stopTask(taskId)` | Stop a running background task by ID |
+| `close()` | Close the query and terminate the underlying process. Forcefully ends the query and cleans up all resources |
+
+### 
+
+[​](./typescript.md)
+
+`WarmQuery`
+
+Handle returned by [`startup()`](./typescript.md)
+. The subprocess is already spawned and initialized, so calling `query()` on this handle writes the prompt directly to a ready process with no startup latency.
+
+    interface WarmQuery extends AsyncDisposable {
+      query(prompt: string | AsyncIterable<SDKUserMessage>): Query;
+      close(): void;
+    }
+    
+
+#### 
+
+[​](./typescript.md)
+
+Methods
+
+| Method | Description |
+| --- | --- |
+| `query(prompt)` | Send a prompt to the pre-warmed subprocess and return a [`Query`](./typescript.md)<br>. Can only be called once per `WarmQuery` |
+| `close()` | Close the subprocess without sending a prompt. Use this to discard a warm query that is no longer needed |
+
+`WarmQuery` implements `AsyncDisposable`, so it can be used with `await using` for automatic cleanup.
+
+### 
+
+[​](./typescript.md)
+
+`SDKControlInitializeResponse`
+
+Return type of `initializationResult()`. Contains session initialization data.
+
+    type SDKControlInitializeResponse = {
+      commands: SlashCommand[];
+      agents: AgentInfo[];
+      output_style: string;
+      available_output_styles: string[];
+      models: ModelInfo[];
+      account: AccountInfo;
+      fast_mode_state?: "off" | "cooldown" | "on";
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`AgentDefinition`
+
+Configuration for a subagent defined programmatically.
+
+    type AgentDefinition = {
+      description: string;
+      tools?: string[];
+      disallowedTools?: string[];
+      prompt: string;
+      model?: "sonnet" | "opus" | "haiku" | "inherit";
+      mcpServers?: AgentMcpServerSpec[];
+      skills?: string[];
+      maxTurns?: number;
+      criticalSystemReminder_EXPERIMENTAL?: string;
+    };
+    
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `description` | Yes | Natural language description of when to use this agent |
+| `tools` | No  | Array of allowed tool names. If omitted, inherits all tools from parent |
+| `disallowedTools` | No  | Array of tool names to explicitly disallow for this agent |
+| `prompt` | Yes | The agent’s system prompt |
+| `model` | No  | Model override for this agent. If omitted or `'inherit'`, uses the main model |
+| `mcpServers` | No  | MCP server specifications for this agent |
+| `skills` | No  | Array of skill names to preload into the agent context |
+| `maxTurns` | No  | Maximum number of agentic turns (API round-trips) before stopping |
+| `criticalSystemReminder_EXPERIMENTAL` | No  | Experimental: Critical reminder added to the system prompt |
+
+### 
+
+[​](./typescript.md)
+
+`AgentMcpServerSpec`
+
+Specifies MCP servers available to a subagent. Can be a server name (string referencing a server from the parent’s `mcpServers` config) or an inline server configuration record mapping server names to configs.
+
+    type AgentMcpServerSpec = string | Record<string, McpServerConfigForProcessTransport>;
+    
+
+Where `McpServerConfigForProcessTransport` is `McpStdioServerConfig | McpSSEServerConfig | McpHttpServerConfig | McpSdkServerConfig`.
+
+### 
+
+[​](./typescript.md)
+
+`SettingSource`
+
+Controls which filesystem-based configuration sources the SDK loads settings from.
+
+    type SettingSource = "user" | "project" | "local";
+    
+
+| Value | Description | Location |
+| --- | --- | --- |
+| `'user'` | Global user settings | `~/.claude/settings.json` |
+| `'project'` | Shared project settings (version controlled) | `.claude/settings.json` |
+| `'local'` | Local project settings (gitignored) | `.claude/settings.local.json` |
+
+#### 
+
+[​](./typescript.md)
+
+Default behavior
+
+When `settingSources` is omitted or `undefined`, `query()` loads the same filesystem settings as the Claude Code CLI: user, project, and local. Managed policy settings are loaded in all cases. See [What settingSources does not control](./claude-code-features.md)
+ for inputs that are read regardless of this option, and how to disable them.
+
+#### 
+
+[​](./typescript.md)
+
+Why use settingSources
+
+**Disable filesystem settings:**
+
+    // Do not load user, project, or local settings from disk
+    const result = query({
+      prompt: "Analyze this code",
+      options: { settingSources: [] }
+    });
+    
+
+**Load all filesystem settings explicitly:**
+
+    const result = query({
+      prompt: "Analyze this code",
+      options: {
+        settingSources: ["user", "project", "local"] // Load all settings
+      }
+    });
+    
+
+**Load only specific setting sources:**
+
+    // Load only project settings, ignore user and local
+    const result = query({
+      prompt: "Run CI checks",
+      options: {
+        settingSources: ["project"] // Only .claude/settings.json
+      }
+    });
+    
+
+**Testing and CI environments:**
+
+    // Ensure consistent behavior in CI by excluding local settings
+    const result = query({
+      prompt: "Run tests",
+      options: {
+        settingSources: ["project"], // Only team-shared settings
+        permissionMode: "bypassPermissions"
+      }
+    });
+    
+
+**SDK-only applications:**
+
+    // Define everything programmatically.
+    // Pass [] to opt out of filesystem setting sources.
+    const result = query({
+      prompt: "Review this PR",
+      options: {
+        settingSources: [],
+        agents: {
+          /* ... */
+        },
+        mcpServers: {
+          /* ... */
+        },
+        allowedTools: ["Read", "Grep", "Glob"]
+      }
+    });
+    
+
+**Loading CLAUDE.md project instructions:**
+
+    // Load project settings to include CLAUDE.md files
+    const result = query({
+      prompt: "Add a new feature following project conventions",
+      options: {
+        systemPrompt: {
+          type: "preset",
+          preset: "claude_code" // Use Claude Code's system prompt
+        },
+        settingSources: ["project"], // Loads CLAUDE.md from project directory
+        allowedTools: ["Read", "Write", "Edit"]
+      }
+    });
+    
+
+#### 
+
+[​](./typescript.md)
+
+Settings precedence
+
+When multiple sources are loaded, settings are merged with this precedence (highest to lowest):
+
+1.  Local settings (`.claude/settings.local.json`)
+2.  Project settings (`.claude/settings.json`)
+3.  User settings (`~/.claude/settings.json`)
+
+Programmatic options such as `agents` and `allowedTools` override user, project, and local filesystem settings. Managed policy settings take precedence over programmatic options.
+
+### 
+
+[​](./typescript.md)
+
+`PermissionMode`
+
+    type PermissionMode =
+      | "default" // Standard permission behavior
+      | "acceptEdits" // Auto-accept file edits
+      | "bypassPermissions" // Bypass all permission checks
+      | "plan" // Planning mode - no execution
+      | "dontAsk" // Don't prompt for permissions, deny if not pre-approved
+      | "auto"; // Use a model classifier to approve or deny each tool call
+    
+
+### 
+
+[​](./typescript.md)
+
+`CanUseTool`
+
+Custom permission function type for controlling tool usage.
+
+    type CanUseTool = (
+      toolName: string,
+      input: Record<string, unknown>,
+      options: {
+        signal: AbortSignal;
+        suggestions?: PermissionUpdate[];
+        blockedPath?: string;
+        decisionReason?: string;
+        toolUseID: string;
+        agentID?: string;
+      }
+    ) => Promise<PermissionResult>;
+    
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `signal` | `AbortSignal` | Signaled if the operation should be aborted |
+| `suggestions` | [`PermissionUpdate`](./typescript.md)<br>`[]` | Suggested permission updates so the user is not prompted again for this tool |
+| `blockedPath` | `string` | The file path that triggered the permission request, if applicable |
+| `decisionReason` | `string` | Explains why this permission request was triggered |
+| `toolUseID` | `string` | Unique identifier for this specific tool call within the assistant message |
+| `agentID` | `string` | If running within a sub-agent, the sub-agent’s ID |
+
+### 
+
+[​](./typescript.md)
+
+`PermissionResult`
+
+Result of a permission check.
+
+    type PermissionResult =
+      | {
+          behavior: "allow";
+          updatedInput?: Record<string, unknown>;
+          updatedPermissions?: PermissionUpdate[];
+          toolUseID?: string;
+        }
+      | {
+          behavior: "deny";
+          message: string;
+          interrupt?: boolean;
+          toolUseID?: string;
+        };
+    
+
+### 
+
+[​](./typescript.md)
+
+`ToolConfig`
+
+Configuration for built-in tool behavior.
+
+    type ToolConfig = {
+      askUserQuestion?: {
+        previewFormat?: "markdown" | "html";
+      };
+    };
+    
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `askUserQuestion.previewFormat` | `'markdown' \| 'html'` | Opts into the `preview` field on [`AskUserQuestion`](./user-input.md)<br> options and sets its content format. When unset, Claude does not emit previews |
+
+### 
+
+[​](./typescript.md)
+
+`McpServerConfig`
+
+Configuration for MCP servers.
+
+    type McpServerConfig =
+      | McpStdioServerConfig
+      | McpSSEServerConfig
+      | McpHttpServerConfig
+      | McpSdkServerConfigWithInstance;
+    
+
+#### 
+
+[​](./typescript.md)
+
+`McpStdioServerConfig`
+
+    type McpStdioServerConfig = {
+      type?: "stdio";
+      command: string;
+      args?: string[];
+      env?: Record<string, string>;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`McpSSEServerConfig`
+
+    type McpSSEServerConfig = {
+      type: "sse";
+      url: string;
+      headers?: Record<string, string>;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`McpHttpServerConfig`
+
+    type McpHttpServerConfig = {
+      type: "http";
+      url: string;
+      headers?: Record<string, string>;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`McpSdkServerConfigWithInstance`
+
+    type McpSdkServerConfigWithInstance = {
+      type: "sdk";
+      name: string;
+      instance: McpServer;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`McpClaudeAIProxyServerConfig`
+
+    type McpClaudeAIProxyServerConfig = {
+      type: "claudeai-proxy";
+      url: string;
+      id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SdkPluginConfig`
+
+Configuration for loading plugins in the SDK.
+
+    type SdkPluginConfig = {
+      type: "local";
+      path: string;
+    };
+    
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `type` | `'local'` | Must be `'local'` (only local plugins currently supported) |
+| `path` | `string` | Absolute or relative path to the plugin directory |
+
+**Example:**
+
+    plugins: [\
+      { type: "local", path: "./my-plugin" },\
+      { type: "local", path: "/absolute/path/to/plugin" }\
+    ];
+    
+
+For complete information on creating and using plugins, see [Plugins](./plugins.md)
+.
+
+[​](./typescript.md)
+
+Message Types
+----------------------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`SDKMessage`
+
+Union type of all possible messages returned by the query.
+
+    type SDKMessage =
+      | SDKAssistantMessage
+      | SDKUserMessage
+      | SDKUserMessageReplay
+      | SDKResultMessage
+      | SDKSystemMessage
+      | SDKPartialAssistantMessage
+      | SDKCompactBoundaryMessage
+      | SDKStatusMessage
+      | SDKLocalCommandOutputMessage
+      | SDKHookStartedMessage
+      | SDKHookProgressMessage
+      | SDKHookResponseMessage
+      | SDKPluginInstallMessage
+      | SDKToolProgressMessage
+      | SDKAuthStatusMessage
+      | SDKTaskNotificationMessage
+      | SDKTaskStartedMessage
+      | SDKTaskProgressMessage
+      | SDKFilesPersistedEvent
+      | SDKToolUseSummaryMessage
+      | SDKRateLimitEvent
+      | SDKPromptSuggestionMessage;
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKAssistantMessage`
+
+Assistant response message.
+
+    type SDKAssistantMessage = {
+      type: "assistant";
+      uuid: UUID;
+      session_id: string;
+      message: BetaMessage; // From Anthropic SDK
+      parent_tool_use_id: string | null;
+      error?: SDKAssistantMessageError;
+    };
+    
+
+The `message` field is a [`BetaMessage`](https://platform.claude.com/docs/en/api/messages/create)
+ from the Anthropic SDK. It includes fields like `id`, `content`, `model`, `stop_reason`, and `usage`. `SDKAssistantMessageError` is one of: `'authentication_failed'`, `'billing_error'`, `'rate_limit'`, `'invalid_request'`, `'server_error'`, `'max_output_tokens'`, or `'unknown'`.
+
+### 
+
+[​](./typescript.md)
+
+`SDKUserMessage`
+
+User input message.
+
+    type SDKUserMessage = {
+      type: "user";
+      uuid?: UUID;
+      session_id: string;
+      message: MessageParam; // From Anthropic SDK
+      parent_tool_use_id: string | null;
+      isSynthetic?: boolean;
+      shouldQuery?: boolean;
+      tool_use_result?: unknown;
+    };
+    
+
+Set `shouldQuery` to `false` to append the message to the transcript without triggering an assistant turn. The message is held and merged into the next user message that does trigger a turn. Use this to inject context, such as the output of a command you ran out of band, without spending a model call on it.
+
+### 
+
+[​](./typescript.md)
+
+`SDKUserMessageReplay`
+
+Replayed user message with required UUID.
+
+    type SDKUserMessageReplay = {
+      type: "user";
+      uuid: UUID;
+      session_id: string;
+      message: MessageParam;
+      parent_tool_use_id: string | null;
+      isSynthetic?: boolean;
+      tool_use_result?: unknown;
+      isReplay: true;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKResultMessage`
+
+Final result message.
+
+    type SDKResultMessage =
+      | {
+          type: "result";
+          subtype: "success";
+          uuid: UUID;
+          session_id: string;
+          duration_ms: number;
+          duration_api_ms: number;
+          is_error: boolean;
+          num_turns: number;
+          result: string;
+          stop_reason: string | null;
+          total_cost_usd: number;
+          usage: NonNullableUsage;
+          modelUsage: { [modelName: string]: ModelUsage };
+          permission_denials: SDKPermissionDenial[];
+          structured_output?: unknown;
+        }
+      | {
+          type: "result";
+          subtype:
+            | "error_max_turns"
+            | "error_during_execution"
+            | "error_max_budget_usd"
+            | "error_max_structured_output_retries";
+          uuid: UUID;
+          session_id: string;
+          duration_ms: number;
+          duration_api_ms: number;
+          is_error: boolean;
+          num_turns: number;
+          stop_reason: string | null;
+          total_cost_usd: number;
+          usage: NonNullableUsage;
+          modelUsage: { [modelName: string]: ModelUsage };
+          permission_denials: SDKPermissionDenial[];
+          errors: string[];
+        };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKSystemMessage`
+
+System initialization message.
+
+    type SDKSystemMessage = {
+      type: "system";
+      subtype: "init";
+      uuid: UUID;
+      session_id: string;
+      agents?: string[];
+      apiKeySource: ApiKeySource;
+      betas?: string[];
+      claude_code_version: string;
+      cwd: string;
+      tools: string[];
+      mcp_servers: {
+        name: string;
+        status: string;
+      }[];
+      model: string;
+      permissionMode: PermissionMode;
+      slash_commands: string[];
+      output_style: string;
+      skills: string[];
+      plugins: { name: string; path: string }[];
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKPartialAssistantMessage`
+
+Streaming partial message (only when `includePartialMessages` is true).
+
+    type SDKPartialAssistantMessage = {
+      type: "stream_event";
+      event: BetaRawMessageStreamEvent; // From Anthropic SDK
+      parent_tool_use_id: string | null;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKCompactBoundaryMessage`
+
+Message indicating a conversation compaction boundary.
+
+    type SDKCompactBoundaryMessage = {
+      type: "system";
+      subtype: "compact_boundary";
+      uuid: UUID;
+      session_id: string;
+      compact_metadata: {
+        trigger: "manual" | "auto";
+        pre_tokens: number;
+      };
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKPluginInstallMessage`
+
+Plugin installation progress event. Emitted when [`CLAUDE_CODE_SYNC_PLUGIN_INSTALL`](../env-vars.md)
+ is set, so your Agent SDK application can track marketplace plugin installation before the first turn. The `started` and `completed` statuses bracket the overall install. The `installed` and `failed` statuses report individual marketplaces and include `name`.
+
+    type SDKPluginInstallMessage = {
+      type: "system";
+      subtype: "plugin_install";
+      status: "started" | "installed" | "failed" | "completed";
+      name?: string;
+      error?: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKPermissionDenial`
+
+Information about a denied tool use.
+
+    type SDKPermissionDenial = {
+      tool_name: string;
+      tool_use_id: string;
+      tool_input: Record<string, unknown>;
+    };
+    
+
+[​](./typescript.md)
+
+Hook Types
+----------------------------------------------------------------------------------
+
+For a comprehensive guide on using hooks with examples and common patterns, see the [Hooks guide](./hooks.md)
+.
+
+### 
+
+[​](./typescript.md)
+
+`HookEvent`
+
+Available hook events.
+
+    type HookEvent =
+      | "PreToolUse"
+      | "PostToolUse"
+      | "PostToolUseFailure"
+      | "Notification"
+      | "UserPromptSubmit"
+      | "SessionStart"
+      | "SessionEnd"
+      | "Stop"
+      | "SubagentStart"
+      | "SubagentStop"
+      | "PreCompact"
+      | "PermissionRequest"
+      | "Setup"
+      | "TeammateIdle"
+      | "TaskCompleted"
+      | "ConfigChange"
+      | "WorktreeCreate"
+      | "WorktreeRemove";
+    
+
+### 
+
+[​](./typescript.md)
+
+`HookCallback`
+
+Hook callback function type.
+
+    type HookCallback = (
+      input: HookInput, // Union of all hook input types
+      toolUseID: string | undefined,
+      options: { signal: AbortSignal }
+    ) => Promise<HookJSONOutput>;
+    
+
+### 
+
+[​](./typescript.md)
+
+`HookCallbackMatcher`
+
+Hook configuration with optional matcher.
+
+    interface HookCallbackMatcher {
+      matcher?: string;
+      hooks: HookCallback[];
+      timeout?: number; // Timeout in seconds for all hooks in this matcher
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`HookInput`
+
+Union type of all hook input types.
+
+    type HookInput =
+      | PreToolUseHookInput
+      | PostToolUseHookInput
+      | PostToolUseFailureHookInput
+      | NotificationHookInput
+      | UserPromptSubmitHookInput
+      | SessionStartHookInput
+      | SessionEndHookInput
+      | StopHookInput
+      | SubagentStartHookInput
+      | SubagentStopHookInput
+      | PreCompactHookInput
+      | PermissionRequestHookInput
+      | SetupHookInput
+      | TeammateIdleHookInput
+      | TaskCompletedHookInput
+      | ConfigChangeHookInput
+      | WorktreeCreateHookInput
+      | WorktreeRemoveHookInput;
+    
+
+### 
+
+[​](./typescript.md)
+
+`BaseHookInput`
+
+Base interface that all hook input types extend.
+
+    type BaseHookInput = {
+      session_id: string;
+      transcript_path: string;
+      cwd: string;
+      permission_mode?: string;
+      agent_id?: string;
+      agent_type?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`PreToolUseHookInput`
+
+    type PreToolUseHookInput = BaseHookInput & {
+      hook_event_name: "PreToolUse";
+      tool_name: string;
+      tool_input: unknown;
+      tool_use_id: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`PostToolUseHookInput`
+
+    type PostToolUseHookInput = BaseHookInput & {
+      hook_event_name: "PostToolUse";
+      tool_name: string;
+      tool_input: unknown;
+      tool_response: unknown;
+      tool_use_id: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`PostToolUseFailureHookInput`
+
+    type PostToolUseFailureHookInput = BaseHookInput & {
+      hook_event_name: "PostToolUseFailure";
+      tool_name: string;
+      tool_input: unknown;
+      tool_use_id: string;
+      error: string;
+      is_interrupt?: boolean;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`NotificationHookInput`
+
+    type NotificationHookInput = BaseHookInput & {
+      hook_event_name: "Notification";
+      message: string;
+      title?: string;
+      notification_type: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`UserPromptSubmitHookInput`
+
+    type UserPromptSubmitHookInput = BaseHookInput & {
+      hook_event_name: "UserPromptSubmit";
+      prompt: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SessionStartHookInput`
+
+    type SessionStartHookInput = BaseHookInput & {
+      hook_event_name: "SessionStart";
+      source: "startup" | "resume" | "clear" | "compact";
+      agent_type?: string;
+      model?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SessionEndHookInput`
+
+    type SessionEndHookInput = BaseHookInput & {
+      hook_event_name: "SessionEnd";
+      reason: ExitReason; // String from EXIT_REASONS array
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`StopHookInput`
+
+    type StopHookInput = BaseHookInput & {
+      hook_event_name: "Stop";
+      stop_hook_active: boolean;
+      last_assistant_message?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SubagentStartHookInput`
+
+    type SubagentStartHookInput = BaseHookInput & {
+      hook_event_name: "SubagentStart";
+      agent_id: string;
+      agent_type: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SubagentStopHookInput`
+
+    type SubagentStopHookInput = BaseHookInput & {
+      hook_event_name: "SubagentStop";
+      stop_hook_active: boolean;
+      agent_id: string;
+      agent_transcript_path: string;
+      agent_type: string;
+      last_assistant_message?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`PreCompactHookInput`
+
+    type PreCompactHookInput = BaseHookInput & {
+      hook_event_name: "PreCompact";
+      trigger: "manual" | "auto";
+      custom_instructions: string | null;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`PermissionRequestHookInput`
+
+    type PermissionRequestHookInput = BaseHookInput & {
+      hook_event_name: "PermissionRequest";
+      tool_name: string;
+      tool_input: unknown;
+      permission_suggestions?: PermissionUpdate[];
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SetupHookInput`
+
+    type SetupHookInput = BaseHookInput & {
+      hook_event_name: "Setup";
+      trigger: "init" | "maintenance";
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`TeammateIdleHookInput`
+
+    type TeammateIdleHookInput = BaseHookInput & {
+      hook_event_name: "TeammateIdle";
+      teammate_name: string;
+      team_name: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`TaskCompletedHookInput`
+
+    type TaskCompletedHookInput = BaseHookInput & {
+      hook_event_name: "TaskCompleted";
+      task_id: string;
+      task_subject: string;
+      task_description?: string;
+      teammate_name?: string;
+      team_name?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`ConfigChangeHookInput`
+
+    type ConfigChangeHookInput = BaseHookInput & {
+      hook_event_name: "ConfigChange";
+      source:
+        | "user_settings"
+        | "project_settings"
+        | "local_settings"
+        | "policy_settings"
+        | "skills";
+      file_path?: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`WorktreeCreateHookInput`
+
+    type WorktreeCreateHookInput = BaseHookInput & {
+      hook_event_name: "WorktreeCreate";
+      name: string;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`WorktreeRemoveHookInput`
+
+    type WorktreeRemoveHookInput = BaseHookInput & {
+      hook_event_name: "WorktreeRemove";
+      worktree_path: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`HookJSONOutput`
+
+Hook return value.
+
+    type HookJSONOutput = AsyncHookJSONOutput | SyncHookJSONOutput;
+    
+
+#### 
+
+[​](./typescript.md)
+
+`AsyncHookJSONOutput`
+
+    type AsyncHookJSONOutput = {
+      async: true;
+      asyncTimeout?: number;
+    };
+    
+
+#### 
+
+[​](./typescript.md)
+
+`SyncHookJSONOutput`
+
+    type SyncHookJSONOutput = {
+      continue?: boolean;
+      suppressOutput?: boolean;
+      stopReason?: string;
+      decision?: "approve" | "block";
+      systemMessage?: string;
+      reason?: string;
+      hookSpecificOutput?:
+        | {
+            hookEventName: "PreToolUse";
+            permissionDecision?: "allow" | "deny" | "ask";
+            permissionDecisionReason?: string;
+            updatedInput?: Record<string, unknown>;
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "UserPromptSubmit";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "SessionStart";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "Setup";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "SubagentStart";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "PostToolUse";
+            additionalContext?: string;
+            updatedMCPToolOutput?: unknown;
+          }
+        | {
+            hookEventName: "PostToolUseFailure";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "Notification";
+            additionalContext?: string;
+          }
+        | {
+            hookEventName: "PermissionRequest";
+            decision:
+              | {
+                  behavior: "allow";
+                  updatedInput?: Record<string, unknown>;
+                  updatedPermissions?: PermissionUpdate[];
+                }
+              | {
+                  behavior: "deny";
+                  message?: string;
+                  interrupt?: boolean;
+                };
+          };
+    };
+    
+
+[​](./typescript.md)
+
+Tool Input Types
+----------------------------------------------------------------------------------------------
+
+Documentation of input schemas for all built-in Claude Code tools. These types are exported from `@anthropic-ai/claude-agent-sdk` and can be used for type-safe tool interactions.
+
+### 
+
+[​](./typescript.md)
+
+`ToolInputSchemas`
+
+Union of all tool input types, exported from `@anthropic-ai/claude-agent-sdk`.
+
+    type ToolInputSchemas =
+      | AgentInput
+      | AskUserQuestionInput
+      | BashInput
+      | TaskOutputInput
+      | ConfigInput
+      | EnterWorktreeInput
+      | ExitPlanModeInput
+      | FileEditInput
+      | FileReadInput
+      | FileWriteInput
+      | GlobInput
+      | GrepInput
+      | ListMcpResourcesInput
+      | McpInput
+      | MonitorInput
+      | NotebookEditInput
+      | ReadMcpResourceInput
+      | SubscribeMcpResourceInput
+      | SubscribePollingInput
+      | TaskStopInput
+      | TodoWriteInput
+      | UnsubscribeMcpResourceInput
+      | UnsubscribePollingInput
+      | WebFetchInput
+      | WebSearchInput;
+    
+
+### 
+
+[​](./typescript.md)
+
+Agent
+
+**Tool name:** `Agent` (previously `Task`, which is still accepted as an alias)
+
+    type AgentInput = {
+      description: string;
+      prompt: string;
+      subagent_type: string;
+      model?: "sonnet" | "opus" | "haiku";
+      resume?: string;
+      run_in_background?: boolean;
+      max_turns?: number;
+      name?: string;
+      team_name?: string;
+      mode?: "acceptEdits" | "bypassPermissions" | "default" | "dontAsk" | "plan";
+      isolation?: "worktree";
+    };
+    
+
+Launches a new agent to handle complex, multi-step tasks autonomously.
+
+### 
+
+[​](./typescript.md)
+
+AskUserQuestion
+
+**Tool name:** `AskUserQuestion`
+
+    type AskUserQuestionInput = {
+      questions: Array<{
+        question: string;
+        header: string;
+        options: Array<{ label: string; description: string; preview?: string }>;
+        multiSelect: boolean;
+      }>;
+    };
+    
+
+Asks the user clarifying questions during execution. See [Handle approvals and user input](./user-input.md)
+ for usage details.
+
+### 
+
+[​](./typescript.md)
+
+Bash
+
+**Tool name:** `Bash`
+
+    type BashInput = {
+      command: string;
+      timeout?: number;
+      description?: string;
+      run_in_background?: boolean;
+      dangerouslyDisableSandbox?: boolean;
+    };
+    
+
+Executes bash commands in a persistent shell session with optional timeout and background execution.
+
+### 
+
+[​](./typescript.md)
+
+Monitor
+
+**Tool name:** `Monitor`
+
+    type MonitorInput = {
+      command: string;
+      description: string;
+      timeout_ms?: number;
+      persistent?: boolean;
+    };
+    
+
+Runs a background script and delivers each stdout line to Claude as an event so it can react without polling. Set `persistent: true` for session-length watches such as log tails. Monitor follows the same permission rules as Bash. See the [Monitor tool reference](https://code.claude.com/docs/en/tools-reference#monitor-tool)
+ for behavior and provider availability.
+
+### 
+
+[​](./typescript.md)
+
+TaskOutput
+
+**Tool name:** `TaskOutput`
+
+    type TaskOutputInput = {
+      task_id: string;
+      block: boolean;
+      timeout: number;
+    };
+    
+
+Retrieves output from a running or completed background task.
+
+### 
+
+[​](./typescript.md)
+
+Edit
+
+**Tool name:** `Edit`
+
+    type FileEditInput = {
+      file_path: string;
+      old_string: string;
+      new_string: string;
+      replace_all?: boolean;
+    };
+    
+
+Performs exact string replacements in files.
+
+### 
+
+[​](./typescript.md)
+
+Read
+
+**Tool name:** `Read`
+
+    type FileReadInput = {
+      file_path: string;
+      offset?: number;
+      limit?: number;
+      pages?: string;
+    };
+    
+
+Reads files from the local filesystem, including text, images, PDFs, and Jupyter notebooks. Use `pages` for PDF page ranges (for example, `"1-5"`).
+
+### 
+
+[​](./typescript.md)
+
+Write
+
+**Tool name:** `Write`
+
+    type FileWriteInput = {
+      file_path: string;
+      content: string;
+    };
+    
+
+Writes a file to the local filesystem, overwriting if it exists.
+
+### 
+
+[​](./typescript.md)
+
+Glob
+
+**Tool name:** `Glob`
+
+    type GlobInput = {
+      pattern: string;
+      path?: string;
+    };
+    
+
+Fast file pattern matching that works with any codebase size.
+
+### 
+
+[​](./typescript.md)
+
+Grep
+
+**Tool name:** `Grep`
+
+    type GrepInput = {
+      pattern: string;
+      path?: string;
+      glob?: string;
+      type?: string;
+      output_mode?: "content" | "files_with_matches" | "count";
+      "-i"?: boolean;
+      "-n"?: boolean;
+      "-B"?: number;
+      "-A"?: number;
+      "-C"?: number;
+      context?: number;
+      head_limit?: number;
+      offset?: number;
+      multiline?: boolean;
+    };
+    
+
+Powerful search tool built on ripgrep with regex support.
+
+### 
+
+[​](./typescript.md)
+
+TaskStop
+
+**Tool name:** `TaskStop`
+
+    type TaskStopInput = {
+      task_id?: string;
+      shell_id?: string; // Deprecated: use task_id
+    };
+    
+
+Stops a running background task or shell by ID.
+
+### 
+
+[​](./typescript.md)
+
+NotebookEdit
+
+**Tool name:** `NotebookEdit`
+
+    type NotebookEditInput = {
+      notebook_path: string;
+      cell_id?: string;
+      new_source: string;
+      cell_type?: "code" | "markdown";
+      edit_mode?: "replace" | "insert" | "delete";
+    };
+    
+
+Edits cells in Jupyter notebook files.
+
+### 
+
+[​](./typescript.md)
+
+WebFetch
+
+**Tool name:** `WebFetch`
+
+    type WebFetchInput = {
+      url: string;
+      prompt: string;
+    };
+    
+
+Fetches content from a URL and processes it with an AI model.
+
+### 
+
+[​](./typescript.md)
+
+WebSearch
+
+**Tool name:** `WebSearch`
+
+    type WebSearchInput = {
+      query: string;
+      allowed_domains?: string[];
+      blocked_domains?: string[];
+    };
+    
+
+Searches the web and returns formatted results.
+
+### 
+
+[​](./typescript.md)
+
+TodoWrite
+
+**Tool name:** `TodoWrite`
+
+    type TodoWriteInput = {
+      todos: Array<{
+        content: string;
+        status: "pending" | "in_progress" | "completed";
+        activeForm: string;
+      }>;
+    };
+    
+
+Creates and manages a structured task list for tracking progress.
+
+### 
+
+[​](./typescript.md)
+
+ExitPlanMode
+
+**Tool name:** `ExitPlanMode`
+
+    type ExitPlanModeInput = {
+      allowedPrompts?: Array<{
+        tool: "Bash";
+        prompt: string;
+      }>;
+    };
+    
+
+Exits planning mode. Optionally specifies prompt-based permissions needed to implement the plan.
+
+### 
+
+[​](./typescript.md)
+
+ListMcpResources
+
+**Tool name:** `ListMcpResources`
+
+    type ListMcpResourcesInput = {
+      server?: string;
+    };
+    
+
+Lists available MCP resources from connected servers.
+
+### 
+
+[​](./typescript.md)
+
+ReadMcpResource
+
+**Tool name:** `ReadMcpResource`
+
+    type ReadMcpResourceInput = {
+      server: string;
+      uri: string;
+    };
+    
+
+Reads a specific MCP resource from a server.
+
+### 
+
+[​](./typescript.md)
+
+Config
+
+**Tool name:** `Config`
+
+    type ConfigInput = {
+      setting: string;
+      value?: string | boolean | number;
+    };
+    
+
+Gets or sets a configuration value.
+
+### 
+
+[​](./typescript.md)
+
+EnterWorktree
+
+**Tool name:** `EnterWorktree`
+
+    type EnterWorktreeInput = {
+      name?: string;
+      path?: string;
+    };
+    
+
+Creates and enters a temporary git worktree for isolated work. Pass `path` to switch into an existing worktree of the current repository instead of creating a new one. `name` and `path` are mutually exclusive.
+
+[​](./typescript.md)
+
+Tool Output Types
+------------------------------------------------------------------------------------------------
+
+Documentation of output schemas for all built-in Claude Code tools. These types are exported from `@anthropic-ai/claude-agent-sdk` and represent the actual response data returned by each tool.
+
+### 
+
+[​](./typescript.md)
+
+`ToolOutputSchemas`
+
+Union of all tool output types.
+
+    type ToolOutputSchemas =
+      | AgentOutput
+      | AskUserQuestionOutput
+      | BashOutput
+      | ConfigOutput
+      | EnterWorktreeOutput
+      | ExitPlanModeOutput
+      | FileEditOutput
+      | FileReadOutput
+      | FileWriteOutput
+      | GlobOutput
+      | GrepOutput
+      | ListMcpResourcesOutput
+      | MonitorOutput
+      | NotebookEditOutput
+      | ReadMcpResourceOutput
+      | TaskStopOutput
+      | TodoWriteOutput
+      | WebFetchOutput
+      | WebSearchOutput;
+    
+
+### 
+
+[​](./typescript.md)
+
+Agent
+
+**Tool name:** `Agent` (previously `Task`, which is still accepted as an alias)
+
+    type AgentOutput =
+      | {
+          status: "completed";
+          agentId: string;
+          content: Array<{ type: "text"; text: string }>;
+          totalToolUseCount: number;
+          totalDurationMs: number;
+          totalTokens: number;
+          usage: {
+            input_tokens: number;
+            output_tokens: number;
+            cache_creation_input_tokens: number | null;
+            cache_read_input_tokens: number | null;
+            server_tool_use: {
+              web_search_requests: number;
+              web_fetch_requests: number;
+            } | null;
+            service_tier: ("standard" | "priority" | "batch") | null;
+            cache_creation: {
+              ephemeral_1h_input_tokens: number;
+              ephemeral_5m_input_tokens: number;
+            } | null;
+          };
+          prompt: string;
+        }
+      | {
+          status: "async_launched";
+          agentId: string;
+          description: string;
+          prompt: string;
+          outputFile: string;
+          canReadOutputFile?: boolean;
+        }
+      | {
+          status: "sub_agent_entered";
+          description: string;
+          message: string;
+        };
+    
+
+Returns the result from the subagent. Discriminated on the `status` field: `"completed"` for finished tasks, `"async_launched"` for background tasks, and `"sub_agent_entered"` for interactive subagents.
+
+### 
+
+[​](./typescript.md)
+
+AskUserQuestion
+
+**Tool name:** `AskUserQuestion`
+
+    type AskUserQuestionOutput = {
+      questions: Array<{
+        question: string;
+        header: string;
+        options: Array<{ label: string; description: string; preview?: string }>;
+        multiSelect: boolean;
+      }>;
+      answers: Record<string, string>;
+    };
+    
+
+Returns the questions asked and the user’s answers.
+
+### 
+
+[​](./typescript.md)
+
+Bash
+
+**Tool name:** `Bash`
+
+    type BashOutput = {
+      stdout: string;
+      stderr: string;
+      rawOutputPath?: string;
+      interrupted: boolean;
+      isImage?: boolean;
+      backgroundTaskId?: string;
+      backgroundedByUser?: boolean;
+      dangerouslyDisableSandbox?: boolean;
+      returnCodeInterpretation?: string;
+      structuredContent?: unknown[];
+      persistedOutputPath?: string;
+      persistedOutputSize?: number;
+    };
+    
+
+Returns command output with stdout/stderr split. Background commands include a `backgroundTaskId`.
+
+### 
+
+[​](./typescript.md)
+
+Monitor
+
+**Tool name:** `Monitor`
+
+    type MonitorOutput = {
+      taskId: string;
+      timeoutMs: number;
+      persistent?: boolean;
+    };
+    
+
+Returns the background task ID for the running monitor. Use this ID with `TaskStop` to cancel the watch early.
+
+### 
+
+[​](./typescript.md)
+
+Edit
+
+**Tool name:** `Edit`
+
+    type FileEditOutput = {
+      filePath: string;
+      oldString: string;
+      newString: string;
+      originalFile: string;
+      structuredPatch: Array<{
+        oldStart: number;
+        oldLines: number;
+        newStart: number;
+        newLines: number;
+        lines: string[];
+      }>;
+      userModified: boolean;
+      replaceAll: boolean;
+      gitDiff?: {
+        filename: string;
+        status: "modified" | "added";
+        additions: number;
+        deletions: number;
+        changes: number;
+        patch: string;
+      };
+    };
+    
+
+Returns the structured diff of the edit operation.
+
+### 
+
+[​](./typescript.md)
+
+Read
+
+**Tool name:** `Read`
+
+    type FileReadOutput =
+      | {
+          type: "text";
+          file: {
+            filePath: string;
+            content: string;
+            numLines: number;
+            startLine: number;
+            totalLines: number;
+          };
+        }
+      | {
+          type: "image";
+          file: {
+            base64: string;
+            type: "image/jpeg" | "image/png" | "image/gif" | "image/webp";
+            originalSize: number;
+            dimensions?: {
+              originalWidth?: number;
+              originalHeight?: number;
+              displayWidth?: number;
+              displayHeight?: number;
+            };
+          };
+        }
+      | {
+          type: "notebook";
+          file: {
+            filePath: string;
+            cells: unknown[];
+          };
+        }
+      | {
+          type: "pdf";
+          file: {
+            filePath: string;
+            base64: string;
+            originalSize: number;
+          };
+        }
+      | {
+          type: "parts";
+          file: {
+            filePath: string;
+            originalSize: number;
+            count: number;
+            outputDir: string;
+          };
+        };
+    
+
+Returns file contents in a format appropriate to the file type. Discriminated on the `type` field.
+
+### 
+
+[​](./typescript.md)
+
+Write
+
+**Tool name:** `Write`
+
+    type FileWriteOutput = {
+      type: "create" | "update";
+      filePath: string;
+      content: string;
+      structuredPatch: Array<{
+        oldStart: number;
+        oldLines: number;
+        newStart: number;
+        newLines: number;
+        lines: string[];
+      }>;
+      originalFile: string | null;
+      gitDiff?: {
+        filename: string;
+        status: "modified" | "added";
+        additions: number;
+        deletions: number;
+        changes: number;
+        patch: string;
+      };
+    };
+    
+
+Returns the write result with structured diff information.
+
+### 
+
+[​](./typescript.md)
+
+Glob
+
+**Tool name:** `Glob`
+
+    type GlobOutput = {
+      durationMs: number;
+      numFiles: number;
+      filenames: string[];
+      truncated: boolean;
+    };
+    
+
+Returns file paths matching the glob pattern, sorted by modification time.
+
+### 
+
+[​](./typescript.md)
+
+Grep
+
+**Tool name:** `Grep`
+
+    type GrepOutput = {
+      mode?: "content" | "files_with_matches" | "count";
+      numFiles: number;
+      filenames: string[];
+      content?: string;
+      numLines?: number;
+      numMatches?: number;
+      appliedLimit?: number;
+      appliedOffset?: number;
+    };
+    
+
+Returns search results. The shape varies by `mode`: file list, content with matches, or match counts.
+
+### 
+
+[​](./typescript.md)
+
+TaskStop
+
+**Tool name:** `TaskStop`
+
+    type TaskStopOutput = {
+      message: string;
+      task_id: string;
+      task_type: string;
+      command?: string;
+    };
+    
+
+Returns confirmation after stopping the background task.
+
+### 
+
+[​](./typescript.md)
+
+NotebookEdit
+
+**Tool name:** `NotebookEdit`
+
+    type NotebookEditOutput = {
+      new_source: string;
+      cell_id?: string;
+      cell_type: "code" | "markdown";
+      language: string;
+      edit_mode: string;
+      error?: string;
+      notebook_path: string;
+      original_file: string;
+      updated_file: string;
+    };
+    
+
+Returns the result of the notebook edit with original and updated file contents.
+
+### 
+
+[​](./typescript.md)
+
+WebFetch
+
+**Tool name:** `WebFetch`
+
+    type WebFetchOutput = {
+      bytes: number;
+      code: number;
+      codeText: string;
+      result: string;
+      durationMs: number;
+      url: string;
+    };
+    
+
+Returns the fetched content with HTTP status and metadata.
+
+### 
+
+[​](./typescript.md)
+
+WebSearch
+
+**Tool name:** `WebSearch`
+
+    type WebSearchOutput = {
+      query: string;
+      results: Array<
+        | {
+            tool_use_id: string;
+            content: Array<{ title: string; url: string }>;
+          }
+        | string
+      >;
+      durationSeconds: number;
+    };
+    
+
+Returns search results from the web.
+
+### 
+
+[​](./typescript.md)
+
+TodoWrite
+
+**Tool name:** `TodoWrite`
+
+    type TodoWriteOutput = {
+      oldTodos: Array<{
+        content: string;
+        status: "pending" | "in_progress" | "completed";
+        activeForm: string;
+      }>;
+      newTodos: Array<{
+        content: string;
+        status: "pending" | "in_progress" | "completed";
+        activeForm: string;
+      }>;
+    };
+    
+
+Returns the previous and updated task lists.
+
+### 
+
+[​](./typescript.md)
+
+ExitPlanMode
+
+**Tool name:** `ExitPlanMode`
+
+    type ExitPlanModeOutput = {
+      plan: string | null;
+      isAgent: boolean;
+      filePath?: string;
+      hasTaskTool?: boolean;
+      awaitingLeaderApproval?: boolean;
+      requestId?: string;
+    };
+    
+
+Returns the plan state after exiting plan mode.
+
+### 
+
+[​](./typescript.md)
+
+ListMcpResources
+
+**Tool name:** `ListMcpResources`
+
+    type ListMcpResourcesOutput = Array<{
+      uri: string;
+      name: string;
+      mimeType?: string;
+      description?: string;
+      server: string;
+    }>;
+    
+
+Returns an array of available MCP resources.
+
+### 
+
+[​](./typescript.md)
+
+ReadMcpResource
+
+**Tool name:** `ReadMcpResource`
+
+    type ReadMcpResourceOutput = {
+      contents: Array<{
+        uri: string;
+        mimeType?: string;
+        text?: string;
+      }>;
+    };
+    
+
+Returns the contents of the requested MCP resource.
+
+### 
+
+[​](./typescript.md)
+
+Config
+
+**Tool name:** `Config`
+
+    type ConfigOutput = {
+      success: boolean;
+      operation?: "get" | "set";
+      setting?: string;
+      value?: unknown;
+      previousValue?: unknown;
+      newValue?: unknown;
+      error?: string;
+    };
+    
+
+Returns the result of a configuration get or set operation.
+
+### 
+
+[​](./typescript.md)
+
+EnterWorktree
+
+**Tool name:** `EnterWorktree`
+
+    type EnterWorktreeOutput = {
+      worktreePath: string;
+      worktreeBranch?: string;
+      message: string;
+    };
+    
+
+Returns information about the git worktree.
+
+[​](./typescript.md)
+
+Permission Types
+----------------------------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`PermissionUpdate`
+
+Operations for updating permissions.
+
+    type PermissionUpdate =
+      | {
+          type: "addRules";
+          rules: PermissionRuleValue[];
+          behavior: PermissionBehavior;
+          destination: PermissionUpdateDestination;
+        }
+      | {
+          type: "replaceRules";
+          rules: PermissionRuleValue[];
+          behavior: PermissionBehavior;
+          destination: PermissionUpdateDestination;
+        }
+      | {
+          type: "removeRules";
+          rules: PermissionRuleValue[];
+          behavior: PermissionBehavior;
+          destination: PermissionUpdateDestination;
+        }
+      | {
+          type: "setMode";
+          mode: PermissionMode;
+          destination: PermissionUpdateDestination;
+        }
+      | {
+          type: "addDirectories";
+          directories: string[];
+          destination: PermissionUpdateDestination;
+        }
+      | {
+          type: "removeDirectories";
+          directories: string[];
+          destination: PermissionUpdateDestination;
+        };
+    
+
+### 
+
+[​](./typescript.md)
+
+`PermissionBehavior`
+
+    type PermissionBehavior = "allow" | "deny" | "ask";
+    
+
+### 
+
+[​](./typescript.md)
+
+`PermissionUpdateDestination`
+
+    type PermissionUpdateDestination =
+      | "userSettings" // Global user settings
+      | "projectSettings" // Per-directory project settings
+      | "localSettings" // Gitignored local settings
+      | "session" // Current session only
+      | "cliArg"; // CLI argument
+    
+
+### 
+
+[​](./typescript.md)
+
+`PermissionRuleValue`
+
+    type PermissionRuleValue = {
+      toolName: string;
+      ruleContent?: string;
+    };
+    
+
+[​](./typescript.md)
+
+Other Types
+------------------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`ApiKeySource`
+
+    type ApiKeySource = "user" | "project" | "org" | "temporary" | "oauth";
+    
+
+### 
+
+[​](./typescript.md)
+
+`SdkBeta`
+
+Available beta features that can be enabled via the `betas` option. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers)
+ for more information.
+
+    type SdkBeta = "context-1m-2025-08-07";
+    
+
+The `context-1m-2025-08-07` beta is retired as of April 30, 2026. Passing this value with Claude Sonnet 4.5 or Sonnet 4 has no effect, and requests that exceed the standard 200k-token context window return an error. To use a 1M-token context window, migrate to [Claude Sonnet 4.6, Claude Opus 4.6, or Claude Opus 4.7](https://platform.claude.com/docs/en/about-claude/models/overview)
+, which include 1M context at standard pricing with no beta header required.
+
+### 
+
+[​](./typescript.md)
+
+`SlashCommand`
+
+Information about an available slash command.
+
+    type SlashCommand = {
+      name: string;
+      description: string;
+      argumentHint: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`ModelInfo`
+
+Information about an available model.
+
+    type ModelInfo = {
+      value: string;
+      displayName: string;
+      description: string;
+      supportsEffort?: boolean;
+      supportedEffortLevels?: ("low" | "medium" | "high" | "xhigh" | "max")[];
+      supportsAdaptiveThinking?: boolean;
+      supportsFastMode?: boolean;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`AgentInfo`
+
+Information about an available subagent that can be invoked via the Agent tool.
+
+    type AgentInfo = {
+      name: string;
+      description: string;
+      model?: string;
+    };
+    
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Agent type identifier (e.g., `"Explore"`, `"general-purpose"`) |
+| `description` | `string` | Description of when to use this agent |
+| `model` | `string \| undefined` | Model alias this agent uses. If omitted, inherits the parent’s model |
+
+### 
+
+[​](./typescript.md)
+
+`McpServerStatus`
+
+Status of a connected MCP server.
+
+    type McpServerStatus = {
+      name: string;
+      status: "connected" | "failed" | "needs-auth" | "pending" | "disabled";
+      serverInfo?: {
+        name: string;
+        version: string;
+      };
+      error?: string;
+      config?: McpServerStatusConfig;
+      scope?: string;
+      tools?: {
+        name: string;
+        description?: string;
+        annotations?: {
+          readOnly?: boolean;
+          destructive?: boolean;
+          openWorld?: boolean;
+        };
+      }[];
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`McpServerStatusConfig`
+
+The configuration of an MCP server as reported by `mcpServerStatus()`. This is the union of all MCP server transport types.
+
+    type McpServerStatusConfig =
+      | McpStdioServerConfig
+      | McpSSEServerConfig
+      | McpHttpServerConfig
+      | McpSdkServerConfig
+      | McpClaudeAIProxyServerConfig;
+    
+
+See [`McpServerConfig`](./typescript.md)
+ for details on each transport type.
+
+### 
+
+[​](./typescript.md)
+
+`AccountInfo`
+
+Account information for the authenticated user.
+
+    type AccountInfo = {
+      email?: string;
+      organization?: string;
+      subscriptionType?: string;
+      tokenSource?: string;
+      apiKeySource?: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`ModelUsage`
+
+Per-model usage statistics returned in result messages. The `costUSD` value is a client-side estimate. See [Track cost and usage](./cost-tracking.md)
+ for billing caveats.
+
+    type ModelUsage = {
+      inputTokens: number;
+      outputTokens: number;
+      cacheReadInputTokens: number;
+      cacheCreationInputTokens: number;
+      webSearchRequests: number;
+      costUSD: number;
+      contextWindow: number;
+      maxOutputTokens: number;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`ConfigScope`
+
+    type ConfigScope = "local" | "user" | "project";
+    
+
+### 
+
+[​](./typescript.md)
+
+`NonNullableUsage`
+
+A version of [`Usage`](./typescript.md)
+ with all nullable fields made non-nullable.
+
+    type NonNullableUsage = {
+      [K in keyof Usage]: NonNullable<Usage[K]>;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`Usage`
+
+Token usage statistics (from `@anthropic-ai/sdk`).
+
+    type Usage = {
+      input_tokens: number | null;
+      output_tokens: number | null;
+      cache_creation_input_tokens?: number | null;
+      cache_read_input_tokens?: number | null;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`CallToolResult`
+
+MCP tool result type (from `@modelcontextprotocol/sdk/types.js`).
+
+    type CallToolResult = {
+      content: Array<{
+        type: "text" | "image" | "resource";
+        // Additional fields vary by type
+      }>;
+      isError?: boolean;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`ThinkingConfig`
+
+Controls Claude’s thinking/reasoning behavior. Takes precedence over the deprecated `maxThinkingTokens`.
+
+    type ThinkingConfig =
+      | { type: "adaptive" } // The model determines when and how much to reason (Opus 4.6+)
+      | { type: "enabled"; budgetTokens?: number } // Fixed thinking token budget
+      | { type: "disabled" }; // No extended thinking
+    
+
+### 
+
+[​](./typescript.md)
+
+`SpawnedProcess`
+
+Interface for custom process spawning (used with `spawnClaudeCodeProcess` option). `ChildProcess` already satisfies this interface.
+
+    interface SpawnedProcess {
+      stdin: Writable;
+      stdout: Readable;
+      readonly killed: boolean;
+      readonly exitCode: number | null;
+      kill(signal: NodeJS.Signals): boolean;
+      on(
+        event: "exit",
+        listener: (code: number | null, signal: NodeJS.Signals | null) => void
+      ): void;
+      on(event: "error", listener: (error: Error) => void): void;
+      once(
+        event: "exit",
+        listener: (code: number | null, signal: NodeJS.Signals | null) => void
+      ): void;
+      once(event: "error", listener: (error: Error) => void): void;
+      off(
+        event: "exit",
+        listener: (code: number | null, signal: NodeJS.Signals | null) => void
+      ): void;
+      off(event: "error", listener: (error: Error) => void): void;
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`SpawnOptions`
+
+Options passed to the custom spawn function.
+
+    interface SpawnOptions {
+      command: string;
+      args: string[];
+      cwd?: string;
+      env: Record<string, string | undefined>;
+      signal: AbortSignal;
+    }
+    
+
+### 
+
+[​](./typescript.md)
+
+`McpSetServersResult`
+
+Result of a `setMcpServers()` operation.
+
+    type McpSetServersResult = {
+      added: string[];
+      removed: string[];
+      errors: Record<string, string>;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`RewindFilesResult`
+
+Result of a `rewindFiles()` operation.
+
+    type RewindFilesResult = {
+      canRewind: boolean;
+      error?: string;
+      filesChanged?: string[];
+      insertions?: number;
+      deletions?: number;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKStatusMessage`
+
+Status update message (e.g., compacting).
+
+    type SDKStatusMessage = {
+      type: "system";
+      subtype: "status";
+      status: "compacting" | null;
+      permissionMode?: PermissionMode;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKTaskNotificationMessage`
+
+Notification when a background task completes, fails, or is stopped. Background tasks include `run_in_background` Bash commands, [Monitor](./typescript.md)
+ watches, and background subagents.
+
+    type SDKTaskNotificationMessage = {
+      type: "system";
+      subtype: "task_notification";
+      task_id: string;
+      tool_use_id?: string;
+      status: "completed" | "failed" | "stopped";
+      output_file: string;
+      summary: string;
+      usage?: {
+        total_tokens: number;
+        tool_uses: number;
+        duration_ms: number;
+      };
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKToolUseSummaryMessage`
+
+Summary of tool usage in a conversation.
+
+    type SDKToolUseSummaryMessage = {
+      type: "tool_use_summary";
+      summary: string;
+      preceding_tool_use_ids: string[];
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKHookStartedMessage`
+
+Emitted when a hook begins executing.
+
+    type SDKHookStartedMessage = {
+      type: "system";
+      subtype: "hook_started";
+      hook_id: string;
+      hook_name: string;
+      hook_event: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKHookProgressMessage`
+
+Emitted while a hook is running, with stdout/stderr output.
+
+    type SDKHookProgressMessage = {
+      type: "system";
+      subtype: "hook_progress";
+      hook_id: string;
+      hook_name: string;
+      hook_event: string;
+      stdout: string;
+      stderr: string;
+      output: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKHookResponseMessage`
+
+Emitted when a hook finishes executing.
+
+    type SDKHookResponseMessage = {
+      type: "system";
+      subtype: "hook_response";
+      hook_id: string;
+      hook_name: string;
+      hook_event: string;
+      output: string;
+      stdout: string;
+      stderr: string;
+      exit_code?: number;
+      outcome: "success" | "error" | "cancelled";
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKToolProgressMessage`
+
+Emitted periodically while a tool is executing to indicate progress.
+
+    type SDKToolProgressMessage = {
+      type: "tool_progress";
+      tool_use_id: string;
+      tool_name: string;
+      parent_tool_use_id: string | null;
+      elapsed_time_seconds: number;
+      task_id?: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKAuthStatusMessage`
+
+Emitted during authentication flows.
+
+    type SDKAuthStatusMessage = {
+      type: "auth_status";
+      isAuthenticating: boolean;
+      output: string[];
+      error?: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKTaskStartedMessage`
+
+Emitted when a background task begins. The `task_type` field is `"local_bash"` for background Bash commands and [Monitor](./typescript.md)
+ watches, `"local_agent"` for subagents, or `"remote_agent"`.
+
+    type SDKTaskStartedMessage = {
+      type: "system";
+      subtype: "task_started";
+      task_id: string;
+      tool_use_id?: string;
+      description: string;
+      task_type?: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKTaskProgressMessage`
+
+Emitted periodically while a background task is running.
+
+    type SDKTaskProgressMessage = {
+      type: "system";
+      subtype: "task_progress";
+      task_id: string;
+      tool_use_id?: string;
+      description: string;
+      usage: {
+        total_tokens: number;
+        tool_uses: number;
+        duration_ms: number;
+      };
+      last_tool_name?: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKFilesPersistedEvent`
+
+Emitted when file checkpoints are persisted to disk.
+
+    type SDKFilesPersistedEvent = {
+      type: "system";
+      subtype: "files_persisted";
+      files: { filename: string; file_id: string }[];
+      failed: { filename: string; error: string }[];
+      processed_at: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKRateLimitEvent`
+
+Emitted when the session encounters a rate limit.
+
+    type SDKRateLimitEvent = {
+      type: "rate_limit_event";
+      rate_limit_info: {
+        status: "allowed" | "allowed_warning" | "rejected";
+        resetsAt?: number;
+        utilization?: number;
+      };
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKLocalCommandOutputMessage`
+
+Output from a local slash command (for example, `/voice` or `/cost`). Displayed as assistant-style text in the transcript.
+
+    type SDKLocalCommandOutputMessage = {
+      type: "system";
+      subtype: "local_command_output";
+      content: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`SDKPromptSuggestionMessage`
+
+Emitted after each turn when `promptSuggestions` is enabled. Contains a predicted next user prompt.
+
+    type SDKPromptSuggestionMessage = {
+      type: "prompt_suggestion";
+      suggestion: string;
+      uuid: UUID;
+      session_id: string;
+    };
+    
+
+### 
+
+[​](./typescript.md)
+
+`AbortError`
+
+Custom error class for abort operations.
+
+    class AbortError extends Error {}
+    
+
+[​](./typescript.md)
+
+Sandbox Configuration
+--------------------------------------------------------------------------------------------------------
+
+### 
+
+[​](./typescript.md)
+
+`SandboxSettings`
+
+Configuration for sandbox behavior. Use this to enable command sandboxing and configure network restrictions programmatically.
+
+    type SandboxSettings = {
+      enabled?: boolean;
+      autoAllowBashIfSandboxed?: boolean;
+      excludedCommands?: string[];
+      allowUnsandboxedCommands?: boolean;
+      network?: SandboxNetworkConfig;
+      filesystem?: SandboxFilesystemConfig;
+      ignoreViolations?: Record<string, string[]>;
+      enableWeakerNestedSandbox?: boolean;
+      ripgrep?: { command: string; args?: string[] };
+    };
+    
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | `boolean` | `false` | Enable sandbox mode for command execution |
+| `autoAllowBashIfSandboxed` | `boolean` | `true` | Auto-approve bash commands when sandbox is enabled |
+| `excludedCommands` | `string[]` | `[]` | Commands that always bypass sandbox restrictions (e.g., `['docker']`). These run unsandboxed automatically without model involvement |
+| `allowUnsandboxedCommands` | `boolean` | `true` | Allow the model to request running commands outside the sandbox. When `true`, the model can set `dangerouslyDisableSandbox` in tool input, which falls back to the [permissions system](./typescript.md) |
+| `network` | [`SandboxNetworkConfig`](./typescript.md) | `undefined` | Network-specific sandbox configuration |
+| `filesystem` | [`SandboxFilesystemConfig`](./typescript.md) | `undefined` | Filesystem-specific sandbox configuration for read/write restrictions |
+| `ignoreViolations` | `Record<string, string[]>` | `undefined` | Map of violation categories to patterns to ignore (e.g., `{ file: ['/tmp/*'], network: ['localhost'] }`) |
+| `enableWeakerNestedSandbox` | `boolean` | `false` | Enable a weaker nested sandbox for compatibility |
+| `ripgrep` | `{ command: string; args?: string[] }` | `undefined` | Custom ripgrep binary configuration for sandbox environments |
+
+#### 
+
+[​](./typescript.md)
+
+Example usage
+
+    import { query } from "@anthropic-ai/claude-agent-sdk";
+    
+    for await (const message of query({
+      prompt: "Build and test my project",
+      options: {
+        sandbox: {
+          enabled: true,
+          autoAllowBashIfSandboxed: true,
+          network: {
+            allowLocalBinding: true
+          }
+        }
+      }
+    })) {
+      if ("result" in message) console.log(message.result);
+    }
+    
+
+**Unix socket security:** The `allowUnixSockets` option can grant access to powerful system services. For example, allowing `/var/run/docker.sock` effectively grants full host system access through the Docker API, bypassing sandbox isolation. Only allow Unix sockets that are strictly necessary and understand the security implications of each.
+
+### 
+
+[​](./typescript.md)
+
+`SandboxNetworkConfig`
+
+Network-specific configuration for sandbox mode.
+
+    type SandboxNetworkConfig = {
+      allowedDomains?: string[];
+      allowManagedDomainsOnly?: boolean;
+      allowLocalBinding?: boolean;
+      allowUnixSockets?: string[];
+      allowAllUnixSockets?: boolean;
+      httpProxyPort?: number;
+      socksProxyPort?: number;
+    };
+    
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `allowedDomains` | `string[]` | `[]` | Domain names that sandboxed processes can access |
+| `allowManagedDomainsOnly` | `boolean` | `false` | Restrict network access to only the domains in `allowedDomains` |
+| `allowLocalBinding` | `boolean` | `false` | Allow processes to bind to local ports (e.g., for dev servers) |
+| `allowUnixSockets` | `string[]` | `[]` | Unix socket paths that processes can access (e.g., Docker socket) |
+| `allowAllUnixSockets` | `boolean` | `false` | Allow access to all Unix sockets |
+| `httpProxyPort` | `number` | `undefined` | HTTP proxy port for network requests |
+| `socksProxyPort` | `number` | `undefined` | SOCKS proxy port for network requests |
+
+### 
+
+[​](./typescript.md)
+
+`SandboxFilesystemConfig`
+
+Filesystem-specific configuration for sandbox mode.
+
+    type SandboxFilesystemConfig = {
+      allowWrite?: string[];
+      denyWrite?: string[];
+      denyRead?: string[];
+    };
+    
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `allowWrite` | `string[]` | `[]` | File path patterns to allow write access to |
+| `denyWrite` | `string[]` | `[]` | File path patterns to deny write access to |
+| `denyRead` | `string[]` | `[]` | File path patterns to deny read access to |
+
+### 
+
+[​](./typescript.md)
+
+Permissions Fallback for Unsandboxed Commands
+
+When `allowUnsandboxedCommands` is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: true` in the tool input. These requests fall back to the existing permissions system, meaning your `canUseTool` handler is invoked, allowing you to implement custom authorization logic.
+
+**`excludedCommands` vs `allowUnsandboxedCommands`:**
+
+*   `excludedCommands`: A static list of commands that always bypass the sandbox automatically (e.g., `['docker']`). The model has no control over this.
+*   `allowUnsandboxedCommands`: Lets the model decide at runtime whether to request unsandboxed execution by setting `dangerouslyDisableSandbox: true` in the tool input.
+
+    import { query } from "@anthropic-ai/claude-agent-sdk";
+    
+    for await (const message of query({
+      prompt: "Deploy my application",
+      options: {
+        sandbox: {
+          enabled: true,
+          allowUnsandboxedCommands: true // Model can request unsandboxed execution
+        },
+        permissionMode: "default",
+        canUseTool: async (tool, input) => {
+          // Check if the model is requesting to bypass the sandbox
+          if (tool === "Bash" && input.dangerouslyDisableSandbox) {
+            // The model is requesting to run this command outside the sandbox
+            console.log(`Unsandboxed command requested: ${input.command}`);
+    
+            if (isCommandAuthorized(input.command)) {
+              return { behavior: "allow" as const, updatedInput: input };
+            }
+            return {
+              behavior: "deny" as const,
+              message: "Command not authorized for unsandboxed execution"
+            };
+          }
+          return { behavior: "allow" as const, updatedInput: input };
+        }
+      }
+    })) {
+      if ("result" in message) console.log(message.result);
+    }
+    
+
+This pattern enables you to:
+
+*   **Audit model requests:** Log when the model requests unsandboxed execution
+*   **Implement allowlists:** Only permit specific commands to run unsandboxed
+*   **Add approval workflows:** Require explicit authorization for privileged operations
+
+Commands running with `dangerouslyDisableSandbox: true` have full system access. Ensure your `canUseTool` handler validates these requests carefully.If `permissionMode` is set to `bypassPermissions` and `allowUnsandboxedCommands` is enabled, the model can autonomously execute commands outside the sandbox without any approval prompts. This combination effectively allows the model to escape sandbox isolation silently.
+
+[​](./typescript.md)
+
+See also
+------------------------------------------------------------------------------
+
+*   [SDK overview](./overview.md)
+     - General SDK concepts
+*   [Python SDK reference](./python.md)
+     - Python SDK documentation
+*   [CLI reference](../cli-reference.md)
+     - Command-line interface
+*   [Common workflows](../common-workflows.md)
+     - Step-by-step guides
+
+Was this page helpful?
+
+YesNo
+
+[Securely deploying AI agents](./secure-deployment.md)
+[TypeScript V2 (preview)](./typescript-v2-preview.md)
+
+Ctrl+I
+
+Assistant
+
+Responses are generated using AI and may contain mistakes.
+
+<!-- LLM NAVIGATION: This page is part of a knowledge graph.
+See frontmatter for links_to (outgoing) and links_from (incoming).
+Use relative paths to traverse the graph. -->
+
+<!-- LLM Navigation
+Related pages (outgoing):
+  - ../cli-reference.md
+  - ../common-workflows.md
+  - ../env-vars.md
+  - ./claude-code-features.md
+  - ./cost-tracking.md
+  - ./file-checkpointing.md
+  - ./hooks.md
+  - ./modifying-system-prompts.md
+  - ./overview.md
+  - ./permissions.md
+  - ./plugins.md
+  - ./python.md
+  - ./secure-deployment.md
+  - ./structured-outputs.md
+  - ./typescript-v2-preview.md
+  - ./user-input.md
+Pages linking here:
+  - How the agent loop works - Claude Code Docs: ./agent-loop.md
+  - Use Claude Code features in the SDK - Claude Code Docs: ./claude-code-features.md
+  - Track cost and usage - Claude Code Docs: ./cost-tracking.md
+  - Give Claude custom tools - Claude Code Docs: ./custom-tools.md
+  - Rewind file changes with checkpointing - Claude Code Docs: ./file-checkpointing.md
+  - Intercept and control agent behavior with hooks - Claude Code Docs: ./hooks.md
+  - Hosting the Agent SDK - Claude Code Docs: ./hosting.md
+  - Connect to external tools with MCP - Claude Code Docs: ./mcp.md
+  - Migrate to Claude Agent SDK - Claude Code Docs: ./migration-guide.md
+  - Modifying system prompts - Claude Code Docs: ./modifying-system-prompts.md
+  - Agent SDK overview - Claude Code Docs: ./overview.md
+  - Agent SDK reference - Python - Claude Code Docs: ./python.md
+  - Quickstart - Claude Code Docs: ./quickstart.md
+  - Securely deploying AI agents - Claude Code Docs: ./secure-deployment.md
+  - Work with sessions - Claude Code Docs: ./sessions.md
+  - Agent Skills in the SDK - Claude Code Docs: ./skills.md
+  - Slash Commands in the SDK - Claude Code Docs: ./slash-commands.md
+  - Subagents in the SDK - Claude Code Docs: ./subagents.md
+  - Todo Lists - Claude Code Docs: ./todo-tracking.md
+  - Scale to many tools with tool search - Claude Code Docs: ./tool-search.md
+  - TypeScript SDK V2 interface (preview) - Claude Code Docs: ./typescript-v2-preview.md
+  - Handle approvals and user input - Claude Code Docs: ./user-input.md
+-->
