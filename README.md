@@ -61,4 +61,4 @@ You can build your own sidekick for any doc site using the same pattern.
 
 ## License
 
-MIT
+The plugin structure, SKILL.md, and original code are MIT licensed. The documentation content bundled under `skills/agent-sdk-sidekick/docs/` is the property of Anthropic, PBC and is included here for local developer tooling use. It is subject to [Anthropic's terms of use](https://www.anthropic.com/legal/terms). This project is not affiliated with or endorsed by Anthropic.
